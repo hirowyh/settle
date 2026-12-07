@@ -122,7 +122,7 @@ const reel = settle.timeline(DURATION, (t) => {
   scrub.value = t;
   clock.value = t.toFixed(2);
   play.textContent = reel && reel.playing ? "Pause" : "Play";
-});
+}, { el: stage }); // sleeps while scrolled out of view
 play.onclick = () => (reel.playing ? reel.pause() : reel.play());
 scrub.oninput = () => { reel.pause(); reel.seek(+scrub.value); };
 document.getElementById("link").onclick = () => {

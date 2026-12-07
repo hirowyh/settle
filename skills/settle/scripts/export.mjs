@@ -10,6 +10,8 @@
 // it once and holds the last frame). --master keeps the master beside them as .mkv.
 // --samples 4 averages four sub-frames spread over --shutter of the frame interval (0.5 by default) for motion blur,
 // like a film camera's 180° shutter; it takes four times as long.
+// Then it checks the MP4 itself: its frame count, and the change between each pair of frames, so a frame that stands out
+// from both neighbours (one that was not ready) or a jump nothing on screen explains is named with its time.
 // Needs snap.mjs beside this file, its browser and ffmpeg.
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
@@ -55,6 +57,24 @@ const frames = Math.round(duration * fps), times = [];
 for (let f = 0; f < frames; f++)
   for (let k = 0; k < samples; k++) times.push(((f + (samples > 1 ? (k * shutter) / (samples - 1) : 0)) / fps).toFixed(5));
 
+// The change from each frame to the next, as the mean of a greyscale difference (0-255), read from the file itself.
+function scan(file) {
+  const out = run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", file, "-vf",
+    "scale=320:-2,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"]);
+  const d = [...out.matchAll(/YAVG=([\d.]+)/g)].map((m) => +m[1]); // d[i]: frame i to frame i + 1
+  const near = (i) => { // the usual change around i, leaving out i and its neighbour
+    const w = d.slice(Math.max(0, i - 6), i).concat(d.slice(i + 2, i + 8)).sort((a, b) => a - b);
+    return w.length ? w[w.length >> 1] : 0;
+  };
+  const notes = [];
+  for (let i = 0; i < d.length; i++) {
+    const usual = near(i), at = ((i + 1) / fps).toFixed(2);
+    if (i + 1 < d.length && Math.min(d[i], d[i + 1]) > Math.max(3, 4 * usual)) { notes.push(`frame ${i + 1} (${at} s) differs from both neighbours: a frame that was not ready`); i++; }
+    else if (d[i] > Math.max(8, 6 * usual)) notes.push(`a jump at ${at} s (${d[i].toFixed(1)}/255 in one frame, against ${usual.toFixed(1)} around it)`);
+  }
+  return { frames: d.length + 1, notes };
+}
+
 mkdirSync(dirname(base), { recursive: true });
 const dir = mkdtempSync(join(tmpdir(), "settle-export-"));
 try {
@@ -79,6 +99,9 @@ try {
   if (keepMaster) { copyFileSync(master, `${base}.mkv`); wrote.push(`${base}.mkv (${mb(`${base}.mkv`)}, lossless)`); }
   console.log(`wrote ${wrote.join(", ")}: ${duration} s at ${fps} fps, ${size}${samples > 1 ? `, ${samples} sub-frames over ${shutter} of a frame` : ""}`);
   console.log(`took ${secs(start)}: ${Math.round((encode - start) / 1000)} s rendering, ${secs(encode)} encoding`);
+  const seen = scan(`${base}.mp4`);
+  console.log(seen.frames === frames ? `ok   ${seen.frames} frames in the MP4, as rendered` : `WARN the MP4 holds ${seen.frames} frames, not ${frames}`);
+  console.log(seen.notes.length ? seen.notes.slice(0, 8).map((n) => `WARN ${n}`).join("\n") + (seen.notes.length > 8 ? `\n     and ${seen.notes.length - 8} more` : "") : "ok   no frame stands out from its neighbours, and no jump");
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

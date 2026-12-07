@@ -837,7 +837,7 @@ const reel = settle.timeline(D, (t) => {
   const s = a.s + (b.s - a.s) * u, x = a.x + (b.x - a.x) * u, y = a.y + (b.y - a.y) * u, w = (2 * Math.PI) / D;
   const fx = settle.calm ? 0 : 1.2 * Math.sin(2 * w * t) + 0.6 * Math.sin(3 * w * t + 1), fy = settle.calm ? 0 : 0.9 * Math.sin(2 * w * t + 2);
   world.style.transform = `translate(${150 - x * s + fx}px, ${150 - y * s + fy}px) scale(${s})`;
-});
+}, { el: world.parentElement }); // sleeps while off-screen
 window.reel = reel;
 </script>
 ```
@@ -860,7 +860,7 @@ const open = (el, at, t) => { const p = settle.move(t - at, R.fade, 0, 1), o = e
 const reel = settle.timeline(D, (t) => {
   if (t < 3.5) { B.style.zIndex = 1; A.style.zIndex = 0; A.style.clipPath = "none"; open(B, 1.5, t); }   // B floods out of A's dot
   else { A.style.zIndex = 1; B.style.zIndex = 0; B.style.clipPath = "none"; open(A, 3.5, t); }           // and A floods back out of B's
-});
+}, { el: A.parentElement }); // sleeps while off-screen
 window.reel = reel;
 </script>
 ```

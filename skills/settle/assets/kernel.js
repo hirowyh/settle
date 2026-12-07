@@ -288,20 +288,26 @@ const settle = (() => {
   /**
    * Drives a reel: calls render(t) every frame with t looping over `duration`.
    * seek(t) shows any frame; with reduced motion it starts paused on frame 0. stop() ends its frame loop,
-   * for a component that unmounts.
+   * for a component that unmounts. Given `el`, the loop sleeps while el is off-screen and wakes where it
+   * left off; a background tab, which gets no frames, resumes the same way.
    */
-  function timeline(duration, render, { loop = true } = {}) {
-    let playing = !reduced(), at = 0, last = null, raf = 0;
+  function timeline(duration, render, { loop = true, el = null } = {}) {
+    let playing = !reduced(), at = 0, last = null, raf = 0, seen = true;
     function frame(now) {
       if (playing) {
-        if (last !== null) at += (now - last) / 1000;
+        if (last !== null) at += Math.min(now - last, 250) / 1000; // a long gap means frames stopped: carry on, don't jump
         if (at >= duration) at = loop ? at % duration : duration;
       }
       last = now;
       render(at);
-      raf = requestAnimationFrame(frame);
+      raf = seen ? requestAnimationFrame(frame) : 0;
     }
     raf = requestAnimationFrame(frame);
+    const watch = el && typeof IntersectionObserver === "function" ? new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen && !raf) { last = null; raf = requestAnimationFrame(frame); }
+    }) : null;
+    if (watch) watch.observe(el);
     return {
       get time() { return at; },
       get duration() { return duration; },
@@ -309,7 +315,7 @@ const settle = (() => {
       play() { playing = true; },
       pause() { playing = false; },
       seek(t) { at = Math.min(Math.max(t, 0), duration); render(at); },
-      stop() { cancelAnimationFrame(raf); },
+      stop() { cancelAnimationFrame(raf); raf = 0; seen = false; if (watch) watch.disconnect(); },
     };
   }
 
