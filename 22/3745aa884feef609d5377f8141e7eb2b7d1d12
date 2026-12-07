@@ -1,0 +1,27 @@
+skills/settle/assets/kernel.js
+  s_e018d66bf3ffae::t_c20d367a4e183d 291-292,294-295,298,303,306-310,318
+skills/settle/assets/reel.html
+  s_e018d66bf3ffae::t_4fb82f58993b55 125
+skills/settle/references/craft.md
+  s_e018d66bf3ffae::t_09655e7fa5e411 131,146
+skills/settle/references/motion.md
+  s_e018d66bf3ffae::t_0b0fe731a38745 840,863
+skills/settle/scripts/export.mjs
+  s_e018d66bf3ffae::t_43a33c210066d4 13-14,60-77,102-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "223745aa884feef609d5377f8141e7eb2b7d1d12",
+  "prompts": {},
+  "sessions": {
+    "s_e018d66bf3ffae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bdaaeec-1a3f-473e-900e-a9af0422679f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    }
+  }
+}
