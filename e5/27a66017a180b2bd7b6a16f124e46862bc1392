@@ -1,0 +1,25 @@
+skills/settle/NOTICE.md
+  s_e018d66bf3ffae::t_daaff84aa908f5 10
+skills/settle/SKILL.md
+  s_e018d66bf3ffae::t_f801c39cc970b9 14,87,103
+skills/settle/references/directions.md
+  s_e018d66bf3ffae::t_3c8a710e79657e 8,122
+skills/settle/references/tokens.md
+  s_e018d66bf3ffae::t_41db7e1baa350e 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e527a66017a180b2bd7b6a16f124e46862bc1392",
+  "prompts": {},
+  "sessions": {
+    "s_e018d66bf3ffae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bdaaeec-1a3f-473e-900e-a9af0422679f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    }
+  }
+}
