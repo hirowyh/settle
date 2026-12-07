@@ -7,6 +7,7 @@ settle is under the Apache License 2.0, in `LICENSE` at the root of https://gith
 - ui-ux-pro-max, https://github.com/nextlevelbuilder/ui-ux-pro-max-skill: faces taken from its font pairings and its Google Fonts data, in `library/type.json`, and the format of the notes in `references/stacks/`.
 - impeccable, https://github.com/pbakaus/impeccable, Apache License 2.0: ideas only, the small-piece detectors in `scripts/lint.mjs` and `scripts/snap.mjs`, rewritten; no text or code is copied.
 - Vercel's web interface guidelines, https://github.com/vercel-labs/web-interface-guidelines: the markup checks in `scripts/lint.mjs`, rewritten.
+- ibelick's skills, https://github.com/ibelick/skills, MIT License: ideas only, rewritten: loops that sleep off-screen in `assets/kernel.js` and `references/craft.md`, the drawn-device rule in `references/directions.md`, and the check of the finished file in `scripts/export.mjs`; no text or code is copied.
 - Anthropic's frontend-design skill, https://github.com/anthropics/skills/tree/main/skills/frontend-design, Apache License 2.0: ideas only, credited in `SKILL.md`; no text or code is copied.
 
 ## Emil Kowalski's skills
