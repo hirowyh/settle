@@ -1,0 +1,21 @@
+skills/settle/references/craft.md
+  s_627b0e4d761732::t_e8f8b123b3d9d2 13
+skills/settle/references/words.md
+  s_627b0e4d761732::t_768fd5ae2e0877 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5a85e3c1c1eef0ed7983ad124064534d8ae7401d",
+  "prompts": {},
+  "sessions": {
+    "s_627b0e4d761732": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d5ba8ccf-134b-45d1-a66e-437685cb19ef",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    }
+  }
+}
