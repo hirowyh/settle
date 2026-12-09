@@ -10,7 +10,7 @@ Before anything moves, name its purpose: feedback, a state change, where somethi
 
 | Seen | Motion |
 | --- | --- |
-| A showcase: a portfolio piece, a demo, any reel | The full register. Its signature moment may freeze 33–67 ms (2–4 frames at 60 Hz; unchecked) at the instant it lands: the piece's clock stops there, then runs on at the speed it had (hitstop); a press during the freeze ends it at once. Never on a control pressed often, where the freeze reads as lag |
+| A showcase: a portfolio piece, a demo, any reel | The full register |
 | 100 or more times a day: a shortcut, a palette opening | None; it changes at once |
 | Tens of times a day: hover, moving through a list | Fast and slight, 0.2 s or less, or none |
 | Now and then: a sheet, a toast, a filter | The register |
