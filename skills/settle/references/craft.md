@@ -2,7 +2,7 @@
 
 The motion craft every piece follows, whatever its look. A look deals the colours, the type, the shape and one motion register; nothing in this file changes with it. The numbers live in `assets/kernel.js`; `references/motion.md` holds a recipe for each kind of change.
 
-Where a source disagrees with this craft, the craft wins: springs up to 0.85 s carry a reel's large moves past a 300 ms cap, a bounce of up to 0.2 stays where some skills ban bounce, labels stay in sentence case, and Geist is one face the dealer may deal.
+Where a source disagrees with this craft, the craft wins: springs up to 0.85 s carry a reel's large moves past a 300 ms cap, a bounce of up to 0.2, and 0.3 on the one signature moment, stays where some skills ban bounce, labels stay in sentence case, and Geist is one face the dealer may deal.
 
 ## 1. The gate
 

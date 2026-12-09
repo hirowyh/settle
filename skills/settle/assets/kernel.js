@@ -38,7 +38,7 @@ const settle = (() => {
     },
     smooth: { // long eased grows; folds and arrivals settle on springs
       morph: { duration: 0.71, curve: EASED },
-      fold: { duration: 0.72, bounce: 0.21 },
+      fold: { duration: 0.72, bounce: 0.2 },
       front: { duration: 0.47, curve: EASED }, // derived, as soft
       back: { duration: 0.82, curve: EASED }, // derived, as soft
       pop: { duration: 0.3, bounce: 0.05 },
