@@ -13,7 +13,7 @@ One card or panel on the look's ground, about 320–380px wide at phone size, as
 - **One primary action**, and every other control quieter than it.
 - **Something live**: a time that ticks on `settle.now()`, a progress that fills, a value the hand drags. A widget that sits still until hovered reads as a picture of a widget.
 - **Every state change by the rules**: the primary action morphs into what it starts (a Start button becomes the draining bar), content swaps through a blur, numbers roll, rows arrive in order.
-- **An empty state** for anything the person can empty: the last row folds into it where it stood, and the list keeps one row's height (44 px or more). One line in `--muted` says what goes there and the action that fills it: "Nothing left for today. Add a task" over the add field, which takes focus when the deleted row had it.
+- **An empty state** for anything the person can empty: once the last row has left, the line takes its slot, and the list keeps one row's height (44 px or more). One line in `--muted` says what goes there and the action that fills it: "Nothing left for today. Add a task" over the add field, which takes focus when the deleted row had it.
 - **Keys and touch** for every control; aria-live for changes the person cannot see happen.
 
 ## The signature moment

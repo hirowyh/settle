@@ -70,6 +70,6 @@ A complaint about a piece, theirs or one settle built, names a fault; the row na
 | sparkles, particles | Treat as "make it feel special": one signature moment |
 | a real photo, a real picture, use a photo (and none of their own) | `node scripts/photo.mjs "<what it shows>"` fetches one openly licensed photo; deal with `--have photos`, and show its credit line in the piece |
 | bounce, bouncy | Bounce 0.3 on the signature moment only |
-| progress bar, loading | A bar or ring that fills on a spring, then the object morphs into the done state, with the action's name kept ("Upload" becomes "Uploaded") |
+| progress bar, loading | Once the wait runs past 1 s, a bar or ring that follows the real progress on `count`, never past it; then the object morphs into the done state, with the action's name kept ("Upload" becomes "Uploaded") (`craft.md`, Fixed rules 13) |
 | counter, number goes up | The odometer: digits roll and land from left to right, in tabular figures |
 | typing, typewriter | Characters arrive in bursts behind a caret, with pauses at spaces and longer ones after punctuation |
