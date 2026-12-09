@@ -1,0 +1,23 @@
+skills/settle/assets/kernel.js
+  s_627b0e4d761732::t_0cb0b359732a20 41
+skills/settle/references/craft.md
+  s_627b0e4d761732::t_c1ccdf9ef2d63e 5
+skills/settle/references/words.md
+  s_627b0e4d761732::t_2ff9f70a200b9e 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6da0311afb067827acffd03cf6ba04ac946d7ce8",
+  "prompts": {},
+  "sessions": {
+    "s_627b0e4d761732": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d5ba8ccf-134b-45d1-a66e-437685cb19ef",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    }
+  }
+}
