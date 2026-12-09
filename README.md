@@ -25,7 +25,16 @@ Run it in your project's folder, or add `-g` to use settle in every project. In 
 /plugin install settle --marketplace hirowyh/settle
 ```
 
-To have it update itself, open `/plugin`, go to Marketplaces, pick settle and choose Enable auto-update. Then ask your agent for what you want, such as "make a switch that feels really nice to click". settle writes the piece in the project's own code and style, with no new packages. Anywhere else, you get one HTML file that opens in any browser.
+To have it update itself, open `/plugin`, go to Marketplaces, pick settle and choose Enable auto-update.
+
+In Codex, add the marketplace and install the plugin.
+
+```bash
+codex plugin marketplace add hirowyh/settle
+codex plugin add settle@hirowyh-settle
+```
+
+Then ask your agent for what you want, such as "make a switch that feels really nice to click". settle writes the piece in the project's own code and style, with no new packages. Anywhere else, you get one HTML file that opens in any browser.
 
 ## The same request, with and without settle
 
