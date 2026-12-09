@@ -35,7 +35,7 @@ import settle from "$lib/settle"; // SvelteKit alias; a relative path in plain S
     const R = settle.register("crisp"), dip = settle.track(1, R.pop);
     const ac = new AbortController(), o = { signal: ac.signal };
     btn.addEventListener("pointerdown", () => dip.set(0.97, settle.now()), o);
-    btn.addEventListener("pointerup", () => dip.set(1, settle.now()), o);
+    for (const e of ["pointerup", "pointercancel", "pointerleave"]) btn.addEventListener(e, () => dip.set(1, settle.now()), o);
     let raf = 0;
     const draw = () => { btn.style.transform = `scale(${dip.value(settle.now())})`; raf = requestAnimationFrame(draw); };
     draw();

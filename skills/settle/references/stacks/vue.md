@@ -36,7 +36,7 @@ onMounted(() => {
   const R = settle.register("crisp"), el = btn.value!, dip = settle.track(1, R.pop);
   ac = new AbortController(); const o = { signal: ac.signal };
   el.addEventListener("pointerdown", () => dip.set(0.97, settle.now()), o);
-  el.addEventListener("pointerup", () => dip.set(1, settle.now()), o);
+  for (const e of ["pointerup", "pointercancel", "pointerleave"]) el.addEventListener(e, () => dip.set(1, settle.now()), o);
   const draw = () => { el.style.transform = `scale(${dip.value(settle.now())})`; raf = requestAnimationFrame(draw); };
   draw();
 });

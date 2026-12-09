@@ -25,7 +25,7 @@ Paths below are relative to this file's folder. Run every script from the workin
    - **A project:** a component in the project's framework and styling, the kernel copied in once as a module, the sheet in the project's global stylesheet. `references/stacks/` has one note per stack.
    - **Motion for a piece that already exists:** keep its markup and its look, and give each of its changes the move the grammar names (`references/craft.md`, section 3), through the gate.
    - The structure's file in `references/kinds/` says which recipes to start from, by the kind of change each part makes.
-5. **Check it.** Lint the file and shoot frames with snap.mjs as `references/review.md` describes, on the file or on the project's dev server. Fix what reads wrong in the contact sheet and shoot again, three rounds at most. A check that misbehaves, such as a drag snap cannot land or a server that will not start, gets two tries; then hand over with it named as unchecked.
+5. **Check it.** As `references/review.md` describes: lint a standalone file, and shoot frames with snap.mjs, on the file or on the project's dev server. Fix what reads wrong in the contact sheet and shoot again, three rounds at most. A check that misbehaves, such as a drag snap cannot land or a server that will not start, gets two tries; then hand over with it named as unchecked.
 6. **Hand it over** (below).
 
 ## What to read

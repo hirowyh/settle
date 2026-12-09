@@ -25,7 +25,7 @@ Times sit on the 0.25 s grid. Name the look and the shape. One line says what th
 - **The shell**: `assets/reel.html`. Set `WORLD` (1080 × 1080 for square, 1920 × 1080 for 16:9), `DURATION` (8–14 s), the `CAMERA` keys and the `CURSOR` keys, and write the scene in `render(t)`. Each frame's styles depend only on `t`, so the scrubber and `window.reel.seek` can show any frame.
 - **One object** that persists from the first frame to the last, the app's primary action. Containers grow out from behind it and fold back into it; it changes its label, never its identity.
 - **The cursor** is the actor: it arrives, presses on the grid, and the pressed control dips with it. Aim it with `project(x, y, t)`.
-- **The camera** sizes each state to 60–80 % of the frame and edges closer, 1–3 % a second, while a state holds.
+- **The camera** sizes each state to 60–80 % of the frame and edges closer, 1.2–3.3 % a second, while a state holds.
 - **Text** arrives by a mask rise, by typing behind a caret, or as rolling digits.
 - **The loop**: the last frame equals the first. Check `seek(0)` against `seek(DURATION - 0.01)`.
 

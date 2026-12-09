@@ -36,7 +36,7 @@ Format after ui-ux-pro-max (MIT): one guideline per heading, with its fields ben
 <script type="module">
   const R = settle.register("crisp"), b = document.querySelector(".pr"), dip = settle.track(1, R.pop);
   b.addEventListener("pointerdown", () => dip.set(0.97, settle.now()));
-  b.addEventListener("pointerup", () => dip.set(1, settle.now()));
+  for (const e of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(e, () => dip.set(1, settle.now()));
   (function draw() { b.style.transform = `scale(${dip.value(settle.now())})`; requestAnimationFrame(draw); })();
 </script>
 ```

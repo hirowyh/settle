@@ -32,7 +32,7 @@ useEffect(() => {
   const R = settle.register("crisp"), el = ref.current!, dip = settle.track(1, R.pop);
   const ac = new AbortController(), o = { signal: ac.signal };
   el.addEventListener("pointerdown", () => dip.set(0.97, settle.now()), o);
-  el.addEventListener("pointerup", () => dip.set(1, settle.now()), o);
+  for (const e of ["pointerup", "pointercancel", "pointerleave"]) el.addEventListener(e, () => dip.set(1, settle.now()), o);
   let raf = 0;
   const draw = () => { el.style.transform = `scale(${dip.value(settle.now())})`; raf = requestAnimationFrame(draw); };
   draw();

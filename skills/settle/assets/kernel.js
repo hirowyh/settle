@@ -1,6 +1,6 @@
 /* settle kernel: the motion maths every settle piece shares.
  *
- * An ES module. In a standalone file, paste it whole at the top of the piece's <script type="module">;
+ * An ES module. In a standalone file, paste it whole into a <script type="module"> in the head, before the piece's own scripts;
  * in a project, import it: `import settle from "./settle.js"`. Either way it also sets globalThis.settle,
  * which snap.mjs looks for. Every value is a formula of time, so a live piece and a self-playing reel use
  * the same maths: a reel can seek to any frame.

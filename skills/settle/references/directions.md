@@ -95,7 +95,7 @@ body { margin: 0; padding: 32px 20px 56px; }
 .head { margin: 8px 0 12px; font-size: clamp(34px, 9vw, 64px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
 .stand { margin: 0; max-width: 36ch; font-size: 19px; line-height: 1.45; color: var(--muted); }
 figure { margin: 28px 0 24px; }
-figcaption { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--inset); font-size: 13px; color: var(--muted); }
+figcaption { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--inset); font-size: 13px; color: var(--muted); } /* settle-allow: border (a caption's rule, not a card's edge) */
 .body p { max-width: 62ch; font-size: 17px; line-height: 1.6; }
 ```
 
@@ -148,7 +148,7 @@ Only for an object made of paper, the stack under it:
 - **Picture and colour.** Printed details in ink and the accent; the paper is the surface.
 - **Type.** The object's own hierarchy, such as a menu's dish names or a ticket's seat and time, at token sizes.
 - **Ornament.** One printed detail: a perforated stub with a notch at each end, a stamp in the accent, or a tag's hole and string.
-- **Avoid.** Handwriting faces, stains, fake wear; ruled lines as repeating gradients. Draw rules as row borders or in SVG.
+- **Avoid.** Handwriting faces, stains, fake wear; ruled lines as repeating gradients. Draw rules in SVG, or as row borders marked `settle-allow: border`.
 
 ```css
 body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
@@ -156,7 +156,7 @@ body { margin: 0; min-height: 100dvh; display: grid; place-items: center; paddin
 .stub { position: relative; margin: 20px -22px 0; padding: 16px 22px 0; border-top: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent); }
 .stub::before, .stub::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--ground); }
 .stub::before { left: -9px; } .stub::after { right: -9px; }
-.stamp { display: inline-block; padding: 2px 8px; border: 2px solid currentColor; border-radius: 6px; color: var(--accent); font-weight: 700; rotate: -4deg; }
+.stamp { display: inline-block; padding: 2px 8px; border: 2px solid currentColor; border-radius: 6px; color: var(--accent); font-weight: 700; rotate: -4deg; } /* settle-allow: border sheet (a stamp's inked edge and small corners) */
 ```
 
 
@@ -207,7 +207,7 @@ body { margin: 0; }
 body { margin: 0; background: color-mix(in srgb, var(--inset) 55%, var(--ground)); }
 #piece { width: min(440px, 100%); margin: 0 auto; padding: 56px 16px 32px; }
 .title { margin: 0 4px 18px; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
-.group { padding: 4px 0 4px 16px; background: var(--surface); border-radius: 26px; }
+.group { padding: 4px 0 4px 16px; background: var(--surface); border-radius: var(--radius); }
 .row { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 16px; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 10%, transparent); }
 .row:last-child { box-shadow: none; }
 ```
