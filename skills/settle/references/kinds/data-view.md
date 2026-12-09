@@ -12,6 +12,7 @@ The data as a plain array in the piece's script, or from the project's own sourc
 - **The plot**: marks in the ink, the accent on the mark in focus. Three faint gridlines at most, with 11–12px labels. No frame around the plot.
 - **A readout**: hidden at rest; hovering with a mouse, a tap with touch or keyboard focus selects a mark, and a tap outside hides it. A small pill names the mark ("Nov · 131 mm") and its number ticks between marks. The readout follows the pointer exactly and springs between marks under the keyboard. A touch scroll never selects. Keep it on a line where it covers no other mark. Only marks that carry a value take it; gridlines and ornament take none.
 - **One control when the data has a second axis**: a period or a metric, as a segmented pill whose indicator stretches. Switching retargets every mark mid-flight.
+- **An empty view** when a filter leaves nothing: the axes and baseline stay; marks that count something fall to zero and the headline rolls to 0, while missing readings fade out and the headline shows a dash; one line across the plot names the filter and a way back, and focus stays on the control that set the filter: "No orders from Lisbon in March. Show all stores".
 - **Keys**: the plot is one focus stop, `role="slider"` over the marks, with `aria-valuetext` in words.
 
 ## Arrival

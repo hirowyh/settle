@@ -63,6 +63,9 @@ for (const file of files) {
   if (!/:focus-visible/.test(code)) add("WARN", "no-focus", null, "no :focus-visible style: show where keyboard focus is");
   each(/\b(performance|Date)\.now\(\)/, (l, i) => add("WARN", "clock", i, "reads time outside settle.now(): snap.mjs cannot step through it (a clock showing today's time is fine)"));
   each(/addEventListener\(\s*["']mouse(down|up|move)|\bonmouse(down|up|move)\b/i, (l, i) => add("WARN", "mouse-events", i, "mouse events miss touch: use pointer events"));
+  // Liveness (craft.md, Fixed rules 12): state that waits for a move to end gets stuck when the end never comes.
+  each(/addEventListener\(\s*["'](transition|animation)end["']|\bon(transition|animation)end\b|\bon(Transition|Animation)End\b|@(transition|animation)end\b/, (l, i) => add("WARN", "end-event", i, "transitionend and animationend never fire when a move is interrupted, removed or hidden, so state that waits on them sticks: set state in the handler and draw from settle.now()"));
+  each(/\b(if|while)\s*\(\s*!?\s*(?:[\w$]+\.)*(?:is|_)?(?:[Aa]nimating|[Tt]ransitioning|[Ii]nTransition)\b/, (l, i) => add("WARN", "animating-guard", i, "an animating flag drops input mid-move, and stays set when its end never comes: let a press retarget the move"));
 
   // Gradients: lighting the ground is fine; several hues, or colour washes, are not
   const gradients = [];

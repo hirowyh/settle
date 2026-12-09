@@ -547,36 +547,50 @@ rows.forEach((r, i) => {
 
 ## List filter
 
-Moves or reorders. Typing filters a list: rows that leave blur away and the rest close the gap. Each row answers the pointer across its whole width, a press keeps focus in the field so the arrow keys keep working, and the field is 16 px so phones don't zoom into it.
+Moves or reorders. Typing filters a list: rows that leave blur away and the rest close the gap. Each row answers the pointer across its whole width, a press keeps focus in the field so the arrow keys keep working and belongs to the row it landed on, though the rows slide on before the release, and the field is 16 px so phones don't zoom into it. When nothing matches, the first row's slot says so once the last row has blurred away, with Clear, or Escape, as the way back, and the rows come back once that line has left; the field keeps focus throughout.
 
 ```html recipe
-<div class="lf"><input class="lf-q" type="text" role="combobox" aria-expanded="true" aria-controls="lf-l" aria-autocomplete="list" aria-label="Type a command" placeholder="Type a command…" autocomplete="off"><ul class="lf-l" id="lf-l" role="listbox" aria-label="Commands"><li role="option" id="o0">New note</li><li role="option" id="o1">Export as PDF</li><li role="option" id="o2">Word count</li><li role="option" id="o3">Focus mode</li><li role="option" id="o4">Share link</li></ul><p class="sr" aria-live="polite"></p></div>
+<div class="lf"><input class="lf-q" type="text" role="combobox" aria-expanded="true" aria-controls="lf-l" aria-autocomplete="list" aria-label="Type a command" placeholder="Type a command…" autocomplete="off"><ul class="lf-l" id="lf-l" role="listbox" aria-label="Commands"><li role="option" id="o0">New note</li><li role="option" id="o1">Export as PDF</li><li role="option" id="o2">Word count</li><li role="option" id="o3">Focus mode</li><li role="option" id="o4">Share link</li></ul><p class="lf-none" inert><span></span><button class="lf-x" type="button">Clear</button></p><p class="sr" aria-live="polite"></p></div>
 <style>
-.lf { width: min(300px, 100%); padding: 8px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.lf { position: relative; width: min(300px, 100%); padding: 8px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
 .lf-q { width: 100%; height: 44px; padding: 0 12px; border: 0; background: none; font-size: 16px; outline-offset: -2px; }
 .lf-l { position: relative; height: 220px; margin: 0; padding: 0; list-style: none; }
 .lf-l li { position: absolute; left: 0; right: 0; top: 0; height: 44px; padding: 0 12px; display: flex; align-items: center; border-radius: calc(var(--radius) / 2); cursor: pointer; }
 .lf-l li[aria-selected="true"] { background: var(--inset); }
+.lf-none { position: absolute; left: 8px; right: 8px; top: 52px; height: 44px; margin: 0; padding-left: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); opacity: 0; }
+.lf-none span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-x { flex: none; height: 44px; padding: 0 12px; border: 0; border-radius: calc(var(--radius) / 2); background: none; color: var(--ink); cursor: pointer; }
 </style>
 <script type="module">
-const R = settle.register(), q = document.querySelector(".lf-q"), rows = [...document.querySelectorAll(".lf-l li")], live = document.querySelector(".lf .sr");
-const ys = rows.map((_, i) => settle.track(i * 44, R.morph)), shown = rows.map(() => settle.track(1, R.fade)); let list = rows.slice(), active = 0;
+const R = settle.register(), q = document.querySelector(".lf-q"), rows = [...document.querySelectorAll(".lf-l li")], live = document.querySelector(".lf .sr"), none = document.querySelector(".lf-none");
+const ys = rows.map((_, i) => settle.track(i * 44, R.morph)), shown = rows.map(() => settle.track(1, R.fade)), empty = settle.track(0, R.fade); let list = rows.slice(), active = 0;
 const mark = () => { rows.forEach((r) => r.setAttribute("aria-selected", r === list[active])); q.setAttribute("aria-activedescendant", list[active]?.id || ""); };
 const pick = (r) => { if (r) live.textContent = `${r.textContent} picked`; };
 q.addEventListener("input", () => {
-  const s = q.value.trim().toLowerCase(), t = settle.now(); list = rows.filter((r) => r.textContent.toLowerCase().includes(s)); active = 0;
-  rows.forEach((r, i) => { const k = list.indexOf(r); shown[i].set(k < 0 ? 0 : 1, t); if (k >= 0) ys[i].set(k * 44, t); }); mark(); // leavers blur away, the rest close the gap
+  const s = q.value.trim().toLowerCase(), t = settle.now(), was = list.length; list = rows.filter((r) => r.textContent.toLowerCase().includes(s)); active = 0;
+  const wait = !was && list.length ? R.fade.duration : 0; // back from nothing: the rows wait for the empty line to leave, as it waited for them
+  rows.forEach((r, i) => { const k = list.indexOf(r); shown[i].set(k < 0 ? 0 : 1, t + wait); if (k >= 0) ys[i].set(k * 44, t); }); mark(); // leavers blur away, the rest close the gap
+  // nothing left: the first row's slot says so once the last rows have blurred away, and offers the way back
+  if (!list.length) none.firstChild.textContent = `Nothing matches “${q.value.trim()}”`;
+  empty.set(list.length ? 0 : 1, list.length ? t : t + R.fade.duration); none.inert = list.length > 0;
+  q.setAttribute("aria-expanded", list.length > 0); live.textContent = list.length ? "" : "No commands match";
 });
 q.addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); active = (active + (e.key === "ArrowDown" ? 1 : list.length - 1)) % Math.max(1, list.length); mark(); } else if (e.key === "Enter") pick(list[active]);
+  else if (e.key === "Escape" && q.value) { e.preventDefault(); clear(); } // Escape is a way back too
 });
-rows.forEach((r) => {
-  r.addEventListener("pointerdown", (e) => e.preventDefault()); // a press keeps focus in the field
-  r.addEventListener("pointermove", () => { const k = list.indexOf(r); if (k >= 0 && k !== active) { active = k; mark(); } });
-  r.addEventListener("click", () => pick(list.includes(r) ? r : null));
-}); mark();
+const ul = document.querySelector(".lf-l"); let pressed = null, x0 = 0, y0 = 0;
+ul.addEventListener("pointerdown", (e) => { e.preventDefault(); pressed = e.target.closest("li"); x0 = e.clientX; y0 = e.clientY; }); // a press keeps focus in the field
+ul.addEventListener("click", (e) => { // the row under the pointer at pointerdown takes the press; a click whose row slid away lands on the list
+  const r = e.detail && pressed && Math.hypot(e.clientX - x0, e.clientY - y0) < 8 ? pressed : e.target.closest("li"); pressed = null;
+  if (r) pick(list.includes(r) ? r : null);
+});
+rows.forEach((r) => r.addEventListener("pointermove", () => { const k = list.indexOf(r); if (k >= 0 && k !== active) { active = k; mark(); } })); mark();
+const clear = () => { q.value = ""; q.dispatchEvent(new Event("input")); };
+none.querySelector("button").addEventListener("click", () => { clear(); q.focus(); }); // Clear leaves with the empty line, so the field takes focus
 (function draw() {
   const t = settle.now(); rows.forEach((r, i) => { const o = Math.min(1, Math.max(0, shown[i].value(t))); r.style.transform = `translateY(${ys[i].value(t)}px)`; r.style.opacity = o; settle.blur(r, (1 - o) * 6); r.style.pointerEvents = o > 0.5 ? "" : "none"; });
+  const g = Math.min(1, Math.max(0, empty.value(t))); none.style.opacity = g; settle.blur(none, (1 - g) * 6);
   requestAnimationFrame(draw);
 })();
 </script>
@@ -717,7 +731,7 @@ document.querySelector(".rt-b").addEventListener("click", () => (at = settle.now
 
 ## Readout
 
-Updates its data. A readout is hidden at rest. It appears on hover with a mouse or pen, on a tap with touch, and on keyboard focus, where the arrow keys move it. It always snaps to the nearest point: it names the day and shows that day's exact value, pinned above the tallest mark so it never covers the line. A mouse leaving, a press outside the plot, Escape and blur hide it. A touch scroll never selects; a sideways drag that starts on the plot scrubs once it has moved 8 px more sideways than down.
+Updates its data. A readout is hidden at rest. It appears on hover with a mouse or pen, on a tap with touch, and on keyboard focus, where the arrow keys move it. It always snaps to the nearest point: it names the day and shows that day's exact value, pinned above the tallest mark so it never covers the line. A mouse leaving hides it 0.3 s later, so a pointer that slips off the edge and comes back keeps it; a press outside the plot, Escape and blur hide it at once. A touch scroll never selects; a sideways drag that starts on the plot scrubs once it has moved 8 px more sideways than down.
 
 ```html recipe
 <div class="rd"><p class="rd-t" aria-hidden="true"></p><div class="rd-p" role="slider" tabindex="0" aria-label="Views by day" aria-valuemin="1" aria-valuemax="12"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="rd-l"/></svg><i class="rd-g"></i><b class="rd-d"></b></div></div>
@@ -732,11 +746,11 @@ const R = settle.register(), box = document.querySelector(".rd-p"), tip = docume
 const VIEWS = [2104, 2251, 2160, 2388, 2310, 2472, 2533, 2490, 2615, 2702, 2688, 2870], fmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const day = (i) => fmt.format(new Date(2026, 9, 8 + i)), lo = 2000, hi = 2900, X = (i) => (i / 11) * 100, Y = (v) => 100 - ((v - lo) / (hi - lo)) * 100;
 document.querySelector(".rd-l").setAttribute("points", VIEWS.map((v, i) => `${X(i) * 3},${Y(v)}`).join(" "));
-let i = 11, w = box.clientWidth, tw = 0, on = false, tp = null; const at = settle.track(11, R.pop), vis = settle.track(0, R.fade); // keys start on the latest day
+let i = 11, w = box.clientWidth, tw = 0, tp = null; const at = settle.track(11, R.pop), vis = settle.track(0, R.fade); // keys start on the latest day
 addEventListener("resize", () => (w = box.clientWidth));
-const show = (v) => { on = v; vis.set(+v, settle.now()); };
+const show = (v, after = 0) => vis.set(+v, settle.now() + after);
 function go(k) {
-  const t = settle.now(); i = Math.min(11, Math.max(0, k)); if (on) at.set(i, t); else { at.hold(i, t); at.release(t, i); } show(true); // a hidden readout jumps, a shown one glides
+  const t = settle.now(); i = Math.min(11, Math.max(0, k)); if (vis.value(t) > 0.5) at.set(i, t); else { at.hold(i, t); at.release(t, i); } show(true); // a hidden readout jumps, a shown one glides
   tip.textContent = `${day(i)} · ${VIEWS[i].toLocaleString("en")}`; tw = tip.offsetWidth; box.setAttribute("aria-valuenow", i + 1); box.setAttribute("aria-valuetext", `${day(i)}, ${VIEWS[i]} views`);
 }
 const near = (e) => Math.round(((e.clientX - box.getBoundingClientRect().left) / box.clientWidth) * 11), mine = (e) => tp && tp.id === e.pointerId;
@@ -745,7 +759,7 @@ box.addEventListener("pointermove", (e) => {
   if (mine(e) && !tp.s && Math.abs(e.clientX - tp.x) - Math.abs(e.clientY - tp.y) > 8) tp.s = 1; // a scroll never selects
   if (mine(e) && tp.s) go(near(e));
 });
-box.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && show(false));
+box.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && show(false, 0.3)); // a pointer back within 0.3 s finds it still there
 box.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") tp = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
 box.addEventListener("pointerup", (e) => { if (mine(e) && !tp.s && Math.hypot(e.clientX - tp.x, e.clientY - tp.y) < 8) go(near(e)); if (mine(e)) tp = null; });
 box.addEventListener("pointercancel", () => (tp = null));
@@ -789,7 +803,7 @@ document.querySelector(".tw-b").addEventListener("click", () => (at = settle.now
 
 ## Check
 
-Confirms and waits. A button narrows into a loader and the loader becomes a check that draws itself; then the button comes back. Each phase is a function of time from the press, and a screen reader hears "Paying" and then "Paid".
+Confirms and waits. A button narrows into a loader and the loader becomes a check that draws itself; then the button comes back. Each phase is a function of time from the press, and a screen reader hears "Paying" and then "Paid". Inside a project the phases follow the real reply (`craft.md`, Fixed rules 13): the loader comes only once the reply runs 1 s late, the check draws when the reply lands, and a failed reply brings the button back with one line saying why.
 
 ```html recipe
 <button class="ck" type="button"><span>Pay £3.60</span><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="11"/><path d="M-8 0 L-2.5 5.5 L8 -6" pathLength="1"/></svg></button>

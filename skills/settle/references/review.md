@@ -29,7 +29,10 @@ snap.mjs stops the page clock and plays real clicks, drags and keys at the times
 - the idle cost per frame with the CPU slowed four times;
 - for a reel, the loop seam: frame 0 against the last frame;
 - at 768 px or wider, a mouse pass: a press on each row's words slid off the piece and let go outside it, then a move with no button held, and a hover over every control; it flags what follows the pointer and text whose colour stays after the pointer leaves;
+- in a standalone file, the mash: 40 random presses, drags and keys that land mid-move, two fingers on a phone, then 2 s with no input; every value must be at rest with no hand holding it, focus must sit on an element, and `click()` must still work (`references/craft.md`, Fixed rules 12);
 - with Google Fonts, one more frame with the fonts blocked, `fallback.png`, which must still fit.
+
+Each ok line says how many things it checked. A check the piece gives nothing to check, such as the mouse pass on a piece with no rows, prints a skip line, which needs nothing. A check that could not run, or found its subject and could not measure it, such as contrast where every label sits on a photo, prints a WARN: name it as unchecked in the hand-over, or give the piece what the check needs.
 
 The rest of `references/craft.md`'s gotchas are checked by eye on the frames. Shoot:
 

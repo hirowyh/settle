@@ -8,7 +8,7 @@ Beginners describe what they want in feelings. This map turns their words into t
 | --- | --- | --- |
 | smooth, fluid, buttery | nothing jumps, everything continues | One object morphs between states; content swaps through a blur; the smooth register; nothing cuts |
 | snappy, fast, quick, responsive | it reacts the instant I touch it | The press lands at once (0.97 on pointerdown); the crisp register; stagger 37 ms or less |
-| satisfying, feels nice to click, tactile, juicy | my action has weight | A press that dips, a release that springs with bounce 0.2–0.3, one signature moment such as a knob that stretches; colour follows the motion |
+| satisfying, feels nice to click, tactile, juicy | my action has weight | A press that dips, a release that springs with bounce 0.2–0.3, one signature moment such as a knob that stretches; colour follows the motion. In a showcase, that moment may freeze 33–67 ms where it lands, then spring (`craft.md`, The gate) |
 | alive, make it look alive, dynamic, animated | it moves on its own and answers me | It draws itself on arrival, numbers tick, the readout follows the pointer exactly; a reel's camera creeps |
 | fun, playful, delightful, cute | a moment that makes me smile | `--tone playful`. One playful signature with bounce 0.3 on the object itself; everything else calm. Fun comes from the object's physics |
 | pop, make it pop, eye-catching, stand out | it should not look dull | `--tone bold`. Contrast and hierarchy: a big number, one accent on the thing that matters, arrival in order. Flat colour, no gradients, no glow |
@@ -25,6 +25,17 @@ Beginners describe what they want in feelings. This map turns their words into t
 | clean, minimal, simple, modern | nothing extra | `--tone quiet`. Fewer elements, one accent or none, motion only where it explains a change; space and type carry the hierarchy |
 | natural, organic, physical, real | it behaves like an object | Springs everywhere, the hand leads, rubber bands at limits, throws keep their speed, depth from light |
 | calm, gentle, relaxing | no surprises | `--tone quiet`. The soft register; no stagger longer than 50 ms |
+
+## Complaints
+
+A complaint about a piece, theirs or one settle built, names a fault; the row names the fix.
+
+| They write | They mean | Do |
+| --- | --- | --- |
+| it lags, it's slow, sluggish, it takes forever | I pressed and nothing happened | The press lands at once (0.97 on `pointerdown`), and what the person changed shows within 0.1 s, before any reply comes back; the crisp register. A real wait past 1 s says it is working (`craft.md`, Fixed rules 13) |
+| it gets stuck, it freezes, it stops responding, it won't let go | something stayed where I left it | 1.5 s after the last touch nothing moves or follows the pointer, a press mid-move turns the move around, and Escape or a tap outside closes what is open (`craft.md`, Fixed rules 12) |
+| too cluttered, too busy, too many buttons, overwhelming | I can't see what matters | At rest, one main action and at most two others show; the rest opens from one control, such as More, and folds back into it. The main action is the only filled button |
+| confusing, I don't know what to press, what does this do | the buttons don't say what happens | Each button says what happens in two to four words, verb first ("Save draft", "Send to Avery"), and keeps that name through its states: "Upload" becomes "Uploading", then "Uploaded". What acts looks pressable; what only shows never does |
 
 ## Look
 

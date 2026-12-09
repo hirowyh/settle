@@ -54,6 +54,8 @@ const settle = (() => {
   const gaps = { row: 0.037, label: 0.067 }; // stagger between list rows, between tab labels (s)
   const HAND = 0.1; // a drag's speed comes from its last 0.1 s of samples, as Emil Kowalski's apple-design skill advises (s)
   let dealt = presets;
+  // Every track, held weakly, so snap.mjs can ask whether all values have come to rest (unsettled below).
+  const tracks = new Set();
 
   const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const current = () => (reduced() ? registers.calm : dealt);
@@ -148,6 +150,7 @@ const settle = (() => {
     // still works through only its moves in flight each frame. A seek back counts again from the start.
     let done = 0, doneSum = 0, doneAt = -Infinity;
     const restAt = (c) => c.t + (c.p.curve ? c.p.duration : 30 / terms(c.p).sigma); // a spring keeps under 1e-9 of its step from here
+    const stillAt = (t0, p) => t0 + (p.curve ? p.duration : 7 / terms(p).sigma); // under 1e-3 of its step from here: at rest to the eye
     const advance = (t) => {
       if (t < doneAt) { done = 0; doneSum = 0; }
       while (done < changes.length && restAt(changes[done]) <= t) doneSum += changes[done++].d;
@@ -194,8 +197,28 @@ const settle = (() => {
         held = null;
         return api;
       },
+      /** Whether the value has come to rest at t: no hand holds it and every move has landed to within 0.1 % of its step. */
+      resting(t) {
+        if (held) return false;
+        if (base.t !== -Infinity && t < stillAt(base.t, base.p)) return false;
+        return changes.every((c) => t >= stillAt(c.t, c.p));
+      },
     };
+    tracks.add(typeof WeakRef === "function" ? new WeakRef(api) : { deref: () => api });
     return api;
+  }
+
+  /** How many tracks a hand still holds, and how many are still moving, at t. snap.mjs reads it after its mash of input. */
+  function unsettled(t = now()) {
+    const out = { tracks: 0, held: 0, moving: 0 };
+    for (const r of tracks) {
+      const a = r.deref();
+      if (!a) { tracks.delete(r); continue; }
+      out.tracks++;
+      if (a.held) out.held++;
+      else if (!a.resting(t)) out.moving++;
+    }
+    return out;
   }
 
   /**
@@ -321,7 +344,7 @@ const settle = (() => {
 
   return {
     presets, registers, register, gaps, now, spring, springVelocity, move, track, stretch, rubber, bezier, glide,
-    stagger, odometer, flood, blurSwap, blur, typeTimes, timeline,
+    stagger, odometer, flood, blurSwap, blur, typeTimes, timeline, unsettled,
     get calm() { return reduced(); },
   };
 })();
