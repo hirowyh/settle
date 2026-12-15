@@ -1,0 +1,46 @@
+README.md
+  h_ae9fdf24a1fc9a 28-30,89
+skills/settle/NOTICE.md
+  h_ae9fdf24a1fc9a 5,8-9,11-13
+skills/settle/SKILL.md
+  h_ae9fdf24a1fc9a 3,14,33-42,51-52,69,73-79,89
+skills/settle/references/craft.md
+  h_ae9fdf24a1fc9a 5-10,61,64-65,69-97,101,104
+skills/settle/references/directions.md
+  h_ae9fdf24a1fc9a 3-7,12,16-17,102
+skills/settle/references/kinds/composite.md
+  h_ae9fdf24a1fc9a 33
+skills/settle/references/kinds/data-view.md
+  h_ae9fdf24a1fc9a 50
+skills/settle/references/kinds/flow.md
+  h_ae9fdf24a1fc9a 44,48,50
+skills/settle/references/motion.md
+  h_ae9fdf24a1fc9a 27,41,837
+skills/settle/references/review.md
+  h_ae9fdf24a1fc9a 48,60
+skills/settle/references/stacks/astro.md
+  h_ae9fdf24a1fc9a 3,6,11,16,28,49,54,60,66,71,76
+skills/settle/references/stacks/html.md
+  h_ae9fdf24a1fc9a 3,6,22,27,32,46,51,56,61,67,72
+skills/settle/references/stacks/react-next.md
+  h_ae9fdf24a1fc9a 3,6,11,17,27,45,50,57,66,77,82
+skills/settle/references/stacks/svelte.md
+  h_ae9fdf24a1fc9a 3,6,11,17,26,50,55,61,66,73,78
+skills/settle/references/stacks/vue.md
+  h_ae9fdf24a1fc9a 3,6,11,17,26,50,55,61,66,71,76
+skills/settle/references/tokens.md
+  h_ae9fdf24a1fc9a 9,12,14,28,30,32,48,52
+skills/settle/references/words.md
+  h_ae9fdf24a1fc9a 17-18,47,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "da60023fd17c4736a53611930bc1b57228de0834",
+  "prompts": {},
+  "humans": {
+    "h_ae9fdf24a1fc9a": {
+      "author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    }
+  }
+}
