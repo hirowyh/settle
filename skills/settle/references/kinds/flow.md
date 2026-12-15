@@ -41,19 +41,16 @@ A dealt look by default (`scripts/deal.mjs`). Dark grounds (`--dark`) only when 
 
 ## Export
 
-The live page is the deliverable. When the person wants a video (for X), `scripts/export.mjs` renders the reel once at 60 fps in its own shape and makes an MP4 with ffmpeg, and with `--gif` a GIF beside it (`--once` for a reel that plays once); `--samples 4` adds motion blur.
+The live page is the deliverable. When the person wants a video, such as one for X, offer `scripts/export.mjs` (`SKILL.md`, Scripts).
 
 ## Pitfalls
 
-From the baseline's reels:
+From the reels a model built with no skill:
 
-- A black or loud pink ground, chosen for drama. The subject sets the ground.
-- Confetti or particles at the end. The flow's own result is the ending: the check, the toast, the ticket.
+- An ending added on top of the flow, such as confetti. The flow's own result is the ending: the check, the toast, the ticket.
 - Headlines that crossfade, and states that slide in from the side with a cut between them.
 - A small interface in the middle of a large empty frame: frame each state.
 - No cursor, so the reel reads as a slideshow.
-- A reel that reads positions from the page, so a block lands in the wrong slot on an iPhone, where WebKit enlarges the text in a wide layout. Keep the shell's `-webkit-text-size-adjust: 100%`, and place everything from the reel's own world numbers.
-- Motion with no reason: floating blobs, spinning rings, drifting gradients.
 
 ## Recipes to start from
 

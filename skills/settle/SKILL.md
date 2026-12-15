@@ -1,6 +1,6 @@
 ---
 name: settle
-description: Builds one finished piece of interface that moves well from a plain description, in a look dealt fresh for each request. It makes a control such as a switch or a slider, an animated chart, a widget or card, a screen or page inside someone's app, or a short looping animation that demos an app. It writes the piece into the person's project in its own framework, or as one self-contained HTML file when there is no project, and adds motion to a piece the person already has. Use it whenever someone wants such a piece to look and feel good, even in a beginner's loose words like "make it pop" or "feels nice to click", and even when they never mention motion. Whole websites and landing pages belong to page-design skills, and settle builds only the moving piece inside one; video editing and title sequences belong to video tools, and reviews of existing animation code to animation-review skills.
+description: Builds one finished piece of interface that moves well from a plain description, in a look dealt fresh for each request. It makes a control such as a switch or a slider, an animated chart, a widget or card, a screen or page inside someone's app, or a short looping animation that demos an app, and it adds motion to a piece the person already has. Use it whenever someone wants such a piece to look and feel good, even in a beginner's loose words like "make it pop" or "feels nice to click", and even when they never mention motion. Whole websites and landing pages belong to page-design skills, and settle builds only the moving piece inside one; video editing and title sequences belong to video tools, and reviews of existing animation code to animation-review skills.
 ---
 
 # settle
@@ -11,7 +11,7 @@ Paths below are relative to this file's folder. Run every script from the workin
 
 ## How a request runs
 
-1. **Read the context.** Find out whether you are in a project: a `package.json` that names a framework, or a folder of HTML pages. In a project, note how it writes styles, the look its tokens or theme set, any design record it keeps (a `DESIGN.md`), and any motion library it already uses. Then read the request: which structure in `references/kinds/` it is, whether it is a showcase or part of a product, and what its beginner's words ask for, which `references/words.md` translates.
+1. **Read the context.** Find out whether you are in a project: a `package.json` that names a framework, or a folder of HTML pages. In a project, note how it writes styles, the look its tokens or theme set, any design record it keeps (a `DESIGN.md`), and any motion library it already uses. Then read the request: which structure in `references/kinds/` it is, whether it is a showcase or part of a product (`references/craft.md`, section 1, sets how much each moves), and what its beginner's words ask for, which `references/words.md` translates.
 2. **Deal or inherit the look.**
    - A project with a look of its own keeps it: map that look onto the sheet's variables, and deal only what it lacks with `--keep palette,type`.
    - Otherwise deal: `node scripts/deal.mjs --brief "<the request in one line>" --kind <control, data-view, composite or flow>`, with the flags `references/words.md` gives for the request's words, and `--project` when you are in a project, so later pieces there inherit the look. Build look 1, the dealt look: `--pick 1`. Take look 2 or 3 only when look 1 clashes with the subject, and name the clash: `--pick 2 --because "a dark ground for a breakfast menu"`. `references/tokens.md` has the rules.
@@ -30,16 +30,16 @@ Paths below are relative to this file's folder. Run every script from the workin
 
 ## What to read
 
-| File                                                                            | Read when                                                                                                      |
-| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `references/craft.md`                                                           | Every build: the rules every move follows, the banned list and the gotchas                                     |
-| `references/tokens.md`                                                          | Every build: how a look is dealt or inherited, and how it is used                                              |
-| `references/directions.md`                                                      | Every build with no project: the dealt direction's section                                                     |
-| `references/motion.md`                                                          | Every build: the sheet, the base page and the recipes, one per motion                                          |
-| `references/kinds/control.md`, `data-view.md`, `composite.md`, `flow.md`        | The piece's structure: its anatomy and the recipes to start from                                               |
-| `references/stacks/html.md`, `react-next.md`, `vue.md`, `svelte.md`, `astro.md` | Where the piece goes: `html.md` for a standalone file, the project's stack otherwise                           |
-| `references/words.md`                                                           | The request describes a feeling, such as "make it pop"                                                         |
-| `references/review.md`                                                          | The check step                                                                                                 |
+| File                                                                            | Read when                                                                                                         |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `references/craft.md`                                                           | Every build: the rules every move follows, the banned list and the gotchas                                        |
+| `references/tokens.md`                                                          | Every build: how a look is dealt or inherited, and how it is used                                                 |
+| `references/directions.md`                                                      | Every build with no project: the dealt direction's section                                                        |
+| `references/motion.md`                                                          | Every build: the sheet and the base page; then only the recipes the structure's file in `references/kinds/` names |
+| `references/kinds/control.md`, `data-view.md`, `composite.md`, `flow.md`        | The piece's structure: its anatomy and the recipes to start from                                                  |
+| `references/stacks/html.md`, `react-next.md`, `vue.md`, `svelte.md`, `astro.md` | Where the piece goes: `html.md` for a standalone file, the project's stack otherwise                              |
+| `references/words.md`                                                           | The request describes a feeling, such as "make it pop"                                                            |
+| `references/review.md`                                                          | The check step                                                                                                    |
 
 ## Hard rules
 
@@ -48,17 +48,8 @@ Paths below are relative to this file's folder. Run every script from the workin
 - **The look comes from the sheet and the direction.** Every visual value comes from the sheet's variables or tints of them, with one ground, one ink and one or two accents. The dealt direction dresses the piece, and a dark ground is for a subject that happens in the dark.
 - **Motion from the kernel.** Every move that answers a person, and every state change, runs on `settle.track`, `settle.stretch` or `settle.move` with a preset from the look's register, `settle.register()`.
 - **Time from `settle.now()`.** Handlers set targets; one `requestAnimationFrame` loop draws every moving style from the current time. snap.mjs stops that clock to check frames.
-- **The shape carries over.** Each new state is made from the shape already on screen, changed text passes through a brief blur, and a new container opens from behind whatever stays.
-- **The hand leads.** Dragged values sit exactly under the pointer; past a limit they follow a rubber band; releases keep the hand's speed.
-- **Real content.** Plausible specifics, and an action keeps its name through a flow. Photos come from the person, or, when they ask for a real photo and have none, from `scripts/photo.mjs` with its credit in the piece; otherwise draw in code only what code draws crisply, never a landscape (`references/directions.md`, Pictures).
-- **One signature moment**, and everything around it quiet.
-- **Banned unless the request names it:** everything on the banned list in `references/craft.md`, which the lint flags.
-- **For everyone.** It works by pointer, touch and keyboard, with visible focus and 44 px targets. It fits a 360 px screen with no text under 11 px, and under reduced motion its springs land at once.
-- **Cost counts.** Every tool call spends the person's usage. Build once, check in three rounds at most, give a misbehaving check two tries, and leave the scripts themselves undebugged: name what went unchecked in the hand-over.
-
-## Showcase or product
-
-A showcase, such as a reel for a landing page, gets the full motion. A control inside a working product moves less the more often a person sees it: none for something used a hundred times a day, fast and slight for something used tens of times. `references/craft.md` has the table (Emil Kowalski's frequency rule).
+- **The craft holds on every piece.** Every piece follows the fixed rules in `references/craft.md`, section 4, and nothing on its banned list appears unless the request names it. The lint flags the banned list.
+- **Cost counts.** Every tool call spends the person's usage. Build once, keep to step 5's limits on checking, and leave the scripts themselves undebugged: the hand-over names what went unchecked.
 
 ## Where the file goes
 
@@ -75,17 +66,17 @@ Reply with:
 - What went unchecked, if anything, such as Safari on a real phone.
 - An offer to re-deal one part of the look (`node scripts/deal.mjs --redeal palette`), and for a vague request three variants behind a switcher.
 
-For a reel, offer the video export: `node scripts/export.mjs reel.html --out reel.mp4` renders it with ffmpeg at 60 fps in the reel's own shape, one sample per frame; `--gif` adds a GIF beside the MP4, `--once` makes that GIF play once, and `--samples 4` adds motion blur at four times the render time.
+For a reel, offer the video export, `node scripts/export.mjs reel.html --out reel.mp4` (Scripts, below).
 
 ## Scripts
 
-| Script                                                                                            | Does                                                                                                                                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/deal.mjs --brief "…" [--tone …] [--register …] [--dark] [--project]`                     | Deals three looks; `--pick <n>` prints the chosen sheet (and keeps it as the project's look with `--project`); `--redeal <part>` deals one part again; `--check` checks the library                                                                                                          |
-| `scripts/lint.mjs <file>`                                                                         | Static checks of a standalone file; exits 1 on a FAIL                                                                                                                                                                                                                                        |
-| `scripts/snap.mjs <file or url> --out <dir> --sheet [--size WxH] [--times …] [--do "…"] [--calm]` | Frames on a stopped clock with real input and a contact sheet, then the checks of the settled page that its header lists                                                                                                                                                                     |
-| `scripts/export.mjs <reel> [--out reel.mp4] [--gif] [--once]`                                     | A reel to MP4 in its own shape, from one lossless render, then a check of the MP4's frames; `--gif` adds a GIF beside it, `--once` plays that GIF once, `--samples 4` adds motion blur                                                                                                                                         |
-| `scripts/photo.mjs "<what it shows>" [--out photo.jpg]`                                           | One openly licensed photo (CC0, public domain or CC BY) saved where it runs, with the credit line for the piece; only when the person asks for a real photo                                                                                                                                  |
+| Script                                                                                            | Does                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/deal.mjs --brief "…" [--tone …] [--register …] [--dark] [--project]`                     | Deals three looks; `--pick <n>` prints the chosen sheet (and keeps it as the project's look with `--project`); `--redeal <part>` deals one part again; `--check` checks the library                                                           |
+| `scripts/lint.mjs <file>`                                                                         | Static checks of a standalone file; exits 1 on a FAIL                                                                                                                                                                                         |
+| `scripts/snap.mjs <file or url> --out <dir> --sheet [--size WxH] [--times …] [--do "…"] [--calm]` | Frames on a stopped clock with real input and a contact sheet, then the checks of the settled page that its header lists                                                                                                                      |
+| `scripts/export.mjs <reel> [--out reel.mp4] [--gif] [--once] [--samples 4]`                       | A reel to MP4 at 60 fps in its own shape, from one lossless render through ffmpeg, then a check of the MP4's frames; `--gif` adds a GIF beside it, `--once` plays that GIF once, `--samples 4` adds motion blur at four times the render time |
+| `scripts/photo.mjs "<what it shows>" [--out photo.jpg]`                                           | One openly licensed photo (CC0, public domain or CC BY) saved where it runs, with the credit line for the piece; only when the person asks for a real photo                                                                                   |
 
 They need Node 22 or later and a Chromium browser: snap.mjs finds Chrome, Chromium, Edge or Brave in its usual place, and any other through `CHROME`. When none is found, it says so in one line: review the code against `references/review.md` and name the frames as unchecked. Export also needs ffmpeg, and photo.mjs a network. Nothing to install.
 
@@ -95,13 +86,4 @@ Where scripts cannot run, as in a chat with no shell: read `library/directions.j
 
 ## Credits
 
-- [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT, © 2026 Emil Kowalski): the frequency rule, the easing bans, the material rules of the Glass direction (apple-design) and the structure of a skill like this one.
-- [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT, © 2026 Leonxlnx): most palettes and faces in `library/`, `scripts/deal.mjs`, adapted from its `draw.mjs`, the model for the lint, the three levels of a drawn picture, and the open-collection search `scripts/photo.mjs` adapts from its `assets.mjs`.
-- [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT, © 2024 Next Level Builder): faces from its font pairings, and the format of the stack notes.
-- [impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0): the small-piece detectors in the lint and in snap.mjs.
-- [Vercel's web interface guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT): the markup checks in the lint.
-- [ibelick's skills](https://github.com/ibelick/skills) (MIT, © 2026 Julien Thibeaut): loops that sleep off-screen (fixing-motion-performance), the drawn-device rule (device-frames), and export's check of the finished file (filming-software).
-- [Anthropic's frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design) (Apache 2.0): the subject choosing the look, one committed direction, the brief checked against the default answer, and the list of where generated pages cluster.
-- Google Stitch's DESIGN.md format: the order of each direction's section. Apple's iOS 27 and macOS 27 UI kits, as a reference for the Glass and System directions; settle ships none of their assets.
-
-The licence texts are in `NOTICE.md`.
+`NOTICE.md` names what settle takes from each project it draws on, and holds their licence texts.

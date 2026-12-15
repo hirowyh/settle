@@ -2,7 +2,12 @@
 
 The motion craft every piece follows, whatever its look. A look deals the colours, the type, the shape and one motion register; nothing in this file changes with it. The numbers live in `assets/kernel.js`; `references/motion.md` holds a recipe for each kind of change.
 
-Where a source disagrees with this craft, the craft wins: springs up to 0.85 s carry a reel's large moves past a 300 ms cap, a bounce of up to 0.2, and 0.3 on the one signature moment, stays where some skills ban bounce, labels stay in sentence case, and Geist is one face the dealer may deal.
+Where another skill or guide you have loaded disagrees with this craft, the craft wins:
+
+- Springs up to 0.85 s carry a reel's large moves, past the 300 ms cap some skills set.
+- Bounce stays where some skills ban it: up to 0.2, and 0.3 on the one signature moment.
+- Labels stay in sentence case.
+- Geist is one face the dealer may deal.
 
 ## 1. The gate
 
@@ -48,33 +53,55 @@ Any interface breaks into eleven kinds of change. Each kind has one answer, so a
 | Waits | A loader turns at a steady rate; time and progress move linearly or on `count` | linear, `count` | Shows the new state | Static | Check, Time sweep |
 | Changes screen | In a reel, the camera sizes each state and moves to the next; a new scene grows out of something in the old one; the reel ends on its opening frame | `morph`, `fade` | Seekable at any frame | The first frame, paused | Camera, Scene handoff |
 
-Material Design's transition patterns map onto these: its container transform is "grows into something else", and its enter and exit expand away from the edge a component belongs to.
-
 ## 4. Fixed rules
 
 1. **The shape carries over.** The shape already on screen becomes the next state's container. Two separate cards never crossfade, and nothing slides in from nowhere.
 2. **Every move settles.** Bounce stays at 0.2 or less, 0.3 for a signature moment; nothing wobbles. A move whose target changes mid-flight keeps its speed. In numbers: state-to-state springs of 0.35–0.39 s; pop-ins of 0.26–0.34 s with bounce 0.05; scripted grows on cubic-bezier(.45,0,.15,1) over 0.48–0.84 s.
 3. **Front edge first.** A moving indicator's front edge runs on a spring about 1.75 times faster than its back edge (0.24 s against 0.42 s), so a 354 px indicator stretches to 467–470 px and settles.
-4. **The hand leads.** A dragged value stays within a few pixels of the pointer (2.5–5.5 px) from where it was grabbed; past a limit it follows `96 · tanh(over / 96)`; a release hands over the speed of the last 0.1 s of samples, and none after 0.1 s of stillness. A flick dismisses when it passes 600 px/s or 40 % of its width.
+4. **The hand leads.** A dragged value stays within a few pixels of the pointer (2.5–5.5 px) from where it was grabbed; past a limit it follows `96 · tanh(over / 96)`; a release hands over the speed of the last 0.1 s of samples, and none after 0.1 s of stillness. A flick dismisses when it passes 600 px/s or 40 % of its width. The release speed, the flick threshold and the rubber band follow Emil Kowalski's skills.
 5. **Words and numbers move at reading speed.** A total ticks for about half a second and its digits land left to right within 0.12 s; a temperature steps every 0.133 s; a mask rise takes 0.27–0.33 s; typing runs 7.6–25.6 characters a second in bursts. A changed label goes through a blur swap.
 6. **Groups arrive in order.** Rows 37 ms apart, tab labels 67 ms; stagger only arrivals, never more than 80 ms an item.
-7. **Restraint and depth.** One ground, one ink, one or two accents; hierarchy from size, a big tight number above a small label; colour across a scene changes by a flood, inside a control it tweens.
-   **Depth from light.** Shadows fall below an object, never around it; something the hand holds rises to 1.02–1.03 on the lift shadow. On a dark look, depth is a lighter step.
-8. **Real content.** Plausible names, values, dates and times; weekdays computed from their dates; an action keeps its name through a flow, so "Book for 4" becomes "Booked" and then "Table for 4 at 19:30"; related numbers agree. Imagery is the person's own photos or drawn in code.
+7. **Restraint and depth.** One ground, one ink, one or two accents; hierarchy from size, a big tight number above a small label; colour across a scene changes by a flood, inside a control it tweens. Depth comes from light: shadows fall below an object, never around it, and something the hand holds rises to 1.02–1.03 on the lift shadow. On a dark look, depth is a lighter step.
+8. **Real content.** Plausible names, values, dates and times; weekdays computed from their dates; an action keeps its name through a flow, so "Book for 4" becomes "Booked" and then "Table for 4 at 19:30"; related numbers agree. Imagery is the person's own photos, an openly licensed photo from `scripts/photo.mjs` when they ask for one, or a drawing in code as `references/directions.md`, Pictures, allows.
 9. **One signature moment.** One physical touch belongs to the subject and reads at once, such as a Start button that drains into the timer's bar; everything around it stays quiet.
 10. **Reels move on a grid.** Events start on a 0.25 s grid, eighth notes at 120 BPM; the camera sizes each state to 60–80 % of the frame and edges closer, 1.2–3.3 % a second, while it holds; the reel ends on its opening frame.
 11. **For everyone.** Pointer, touch and keys all work; focus shows; targets are 44 px; at 360 px wide nothing scrolls sideways and no text is under 11 px; under reduced motion state changes stay and travel goes.
-12. **Every state comes to rest and has a way out.** 1.5 s after the last input, every value a person moved has stopped, no hand holds anything, and nothing on screen moves until the next input; only a value that runs on its own, such as a timer, keeps going. A hold ends with the hand: capture the pointer on `pointerdown`, start a drag only while `e.buttons` holds a button, track each finger by its `pointerId`, and let go on `pointerup` and `pointercancel`; otherwise a row stays stuck to a mouse with no button held, or a second finger leaves a control stuck. State is set in the handler and drawn from time: nothing waits on `transitionend` or `animationend`, which never fire when a move is interrupted, removed or hidden, and no `animating` flag turns a press away, since a press mid-move retargets the move. What drains closes all the way: `settle.flood()` counts the last 0.2 % as closed, so no dot stays behind. At rest the loop costs under 2 ms a frame on a 4× slowed CPU (a piece at rest once spent 3.2 ms); a loop that costs more skips its writes once every value settles. Every open state closes by its own control, Escape and a tap outside, and focus lands on an element that stays. *Check:* snap's mash and idle cost; lint's `end-event` and `animating-guard`.
-13. **A press that waits on a server still answers at once.** An action that can be taken back, such as a like, a check or a reorder, shows its result within 0.1 s and sends after. Each press is numbered, and a reply to an older press changes nothing on screen, so a late reply never undoes a later press. If the newest reply fails, the value goes back to the last one the server saved, from wherever it is, and one line says why: "Couldn't save that. Check your connection and try again." An action that can't be taken back, such as pay or send, waits for its reply: the press lands at once, a second press while it waits does nothing, since it would send twice, and a pending state named in the action's own words ("Sending…", "Paying…") shows once the reply runs 1 s late, then stays at least 0.5 s (unchecked) so it never flashes. If that reply fails, the action comes back with what was typed still in place and one line saying why. A wait that can pass 10 s, such as an upload, shows how far along it is and a way to stop it. The limits are Jakob Nielsen's ([Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/), read 2026-12-09): 0.1 s feels instant, past 1 s a person needs a sign that it is working, and 10 s is about as long as attention holds. *Check:* replies held 0.9 s, 1.1 s and 2 s, a failing one, two failing presses in a row, and two presses whose replies cross.
+12. **Every state comes to rest and has a way out.**
+    - 1.5 s after the last input, every value a person moved has stopped, no hand holds anything, and nothing on screen moves until the next input. Only a value that runs on its own, such as a timer, keeps going.
+    - A hold ends with the hand. Capture the pointer on `pointerdown`, start a drag only while `e.buttons` holds a button, track each finger by its `pointerId`, and let go on `pointerup` and `pointercancel`. Otherwise a row stays stuck to a mouse with no button held, or a second finger leaves a control stuck.
+    - State is set in the handler and drawn from time. Nothing waits on `transitionend` or `animationend`, which never fire when a move is interrupted, removed or hidden. No `animating` flag turns a press away, since a press mid-move retargets the move.
+    - What drains closes all the way: `settle.flood()` counts the last 0.2 % as closed, so no dot stays behind.
+    - At rest the loop costs under 2 ms a frame on a 4× slowed CPU; a loop that costs more skips its writes once every value settles.
+    - Every open state closes by its own control, Escape and a tap outside, and focus lands on an element that stays.
 
-**Banned on every piece unless the request names it:** gradients across hues on grounds, charts, buttons or text; glows and coloured shadows; a black ground for a subject that doesn't happen in the dark, or a loud pink one; frosted panels over coloured blobs; confetti, particles and sparkles; attention loops such as pulsing dots, bouncing arrows and cursors that blink forever; labels in tracked capitals, or a label above every heading; flat motion with no spring and no change of light; template layouts; `transition: all`, entrances from `scale(0)`, `ease-in` on interface motion; fake motion blur on a live page.
+    *Check:* snap's mash and idle cost; lint's `end-event` and `animating-guard`.
+13. **A press that waits on a server still answers at once.** The limits are Jakob Nielsen's ([Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/), read 2026-12-09): 0.1 s feels instant, past 1 s a person needs a sign that it is working, and 10 s is about as long as attention holds.
+    - An action that can be taken back, such as a like, a check or a reorder, shows its result within 0.1 s and sends after. Each press is numbered, and a reply to an older press changes nothing on screen, so a late reply never undoes a later press. If the newest reply fails, the value goes back to the last one the server saved, from wherever it is, and one line says why: "Couldn't save that. Check your connection and try again."
+    - An action that can't be taken back, such as pay or send, waits for its reply. The press lands at once, and a second press while it waits does nothing, since it would send twice. A pending state named in the action's own words ("Sending…", "Paying…") shows once the reply runs 1 s late, then stays at least 0.5 s (unchecked) so it never flashes. If that reply fails, the action comes back with what was typed still in place and one line saying why.
+    - A wait that can pass 10 s, such as an upload, shows how far along it is and a way to stop it.
+
+    *Check:* replies held 0.9 s, 1.1 s and 2 s, a failing one, two failing presses in a row, and two presses whose replies cross.
+
+**Banned on every piece unless the request names it:**
+
+- Gradients across hues on grounds, charts, buttons or text
+- Glows and coloured shadows
+- A black ground for a subject that doesn't happen in the dark, or a loud pink one
+- Frosted panels over coloured blobs
+- Confetti, particles and sparkles
+- Attention loops, such as pulsing dots, bouncing arrows and cursors that blink forever
+- Labels in tracked capitals, or a label above every heading
+- Flat motion with no spring and no change of light
+- Template layouts, such as a hero over identical cards
+- `transition: all`, entrances from `scale(0)`, and `ease-in` on interface motion (the easing bans follow Emil Kowalski's skills)
+- Fake motion blur on a live page
 
 ## 5. Gotchas
 
-Faults already found once in earlier builds and try-outs, each with the rule that keeps it out and the check that catches it.
+Faults already found once in earlier builds and try-outs.
 
 **Shape and motion**
-- Corners balloon when a pill opens into a card. Spring the real radius; a pill's radius is half its height. *Check:* frames mid-morph.
+- Corners balloon when a pill opens into a card. Spring the real radius: a pill's radius is half its height, and a move never starts from a 999px sentinel. *Check:* frames mid-morph.
 - A dark shape passes through grey on its way to a light one. Keep each shape's colour: grow the new container from behind, or flood; under reduced motion the colour lands with the state. *Check:* frames mid-change.
 - Two labels overlap mid-swap, or a label is gone before it can be read while its card grows. The old text clears before the new text enters, and the new text waits until the shape has room for it. *Check:* frames.
 - The edge of the card below shows past a picture or shape while it grows. Whatever grows covers its source completely at every frame. *Check:* frames mid-grow.
@@ -122,7 +149,6 @@ Faults already found once in earlier builds and try-outs, each with the rule tha
 - A label hides the lines behind it with a box of the background's colour, or a count floating over the page lands on the text behind it. Place labels where no line or other label crosses them, and a line may stop short of its label; text that floats over other content stands on its own surface. *Check:* eye on every label, with the lines drawn and everything open.
 - On an iPhone, a reel's text grows on its own and its blocks land in the wrong slots. WebKit enlarges text inside a wide layout (text autosizing), so positions read at load differ from what is drawn: the shells set `-webkit-text-size-adjust: 100%`, and a reel places everything from its own world numbers and reads no layout. *Check:* the reel in WebKit on an iPhone, and a search of the reel for `offsetLeft` and `getBoundingClientRect`.
 - A list that grows past its room leaves the rest out of reach: a fanned stack showed four notifications and hid the others. The list scrolls inside its own box, so every item can be reached. *Check:* add items until they pass the screen, then scroll to the oldest on a phone.
-- The piece collapses to its narrowest part when its width sits inside `#piece`. Give `#piece` the width itself. *Check:* the piece's width at 390 px.
 - A value read from layout goes stale when the web font arrives. Read it again on fonts ready and on resize, and apply it again to everything drawn from it. *Check:* throttle the network and compare the indicator with the label.
 
 **Phones and performance**
@@ -140,12 +166,3 @@ Faults already found once in earlier builds and try-outs, each with the rule tha
 - Checks that inherit the Mac's Reduce Motion show every frame calm. Set `prefers-reduced-motion` explicitly; snap.mjs does.
 - A hidden browser pane or a window behind others throttles frames, so live timing there lies. Judge timing on a stopped clock, as snap.mjs does.
 - State a piece keeps in its draw loop changes only at shot times on a stopped clock. snap.mjs plays the frames between steps; pieces still work out styles from time and keep state changes in handlers.
-
-## 6. Sources
-
-- [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT): the gate and the frequency rule, the purposes, springs for anything interruptible, the release speed from a short history of samples, the flick threshold, rubber-banding, ignoring extra fingers, hover gated to fine pointers, the bans on `scale(0)`, `transition: all` and `ease-in`, staggers of 30–80 ms, leaving the way it came, and reduced motion as fewer, gentler moves.
-- [impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0): content hidden at rest, text covered by another element, a clipping container that cuts a tooltip, undersized text, low contrast, and attention loops.
-- [ibelick's skills](https://github.com/ibelick/skills) (MIT): loops that sleep while off-screen (fixing-motion-performance).
-- [Vercel's web interface guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT): honour reduced motion, animate transform and opacity, set the transform origin (`transform-box: fill-box` in SVG), keep animations interruptible, give autoplay over 5 s a pause, stop decorative loops under reduced motion, read no layout in the frame loop, offer tap and keyboard alternatives to gestures, and format dates with `Intl`.
-- Apple's [Human Interface Guidelines on motion](https://developer.apple.com/design/human-interface-guidelines/motion): motion with a purpose, brief feedback, less motion on frequent interactions, motion people can cancel, feedback that follows the gesture's direction, and no sustained oscillation near 0.2 Hz.
-- Google's [Material Design motion](https://m3.material.io/styles/motion/overview/how-it-works): moves may overshoot while colour and opacity don't, larger areas move more slowly, entering takes longer than leaving, and the container transform.

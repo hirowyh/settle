@@ -24,7 +24,7 @@ Every recipe reads these variables and no others. A look sets them, and `scripts
 
 Each recipe assumes the page below: the sheet's variables on `:root`, the kernel pasted whole into a module script, the dealt register named once, and a few base styles.
 
-The dealt direction lays out the page with its own `body` and `#piece` rules (`references/directions.md`). Whatever it does, `#piece` carries the width itself, `#piece { width: min(360px, 100%); }`: a percentage width on anything inside a box sized to its content has nothing to resolve against, and the piece shrinks to its narrowest part.
+The dealt direction lays out the page with its own `body` and `#piece` rules (`references/directions.md`). Whatever it does, `#piece` carries the width itself, `#piece { width: min(360px, 100%); }`: a percentage width on anything inside a box sized to its content has nothing to resolve against, and the piece shrinks to its narrowest part. Check the piece's width at 390 px.
 
 ```html
 <script type="module">/* assets/kernel.js, pasted whole */ settle.register("crisp");</script>
@@ -38,7 +38,7 @@ button, input { font: inherit; color: inherit; }
 </style>
 ```
 
-`settle.register()` returns the dealt register's presets: `morph` and `fold` for a shape growing and folding, `front` and `back` for an indicator's two edges, `pop` for something appearing, `fade` for colour and opacity, `count` for a shown number, `throw` for a value the hand lets go. When the system asks for reduced motion it returns the calm set instead: every move lands at once, colour and opacity keep a short fade, and numbers show their final value. A recipe never names a duration of its own, apart from story time in a reel or a demo.
+`settle.register()` returns the dealt register's presets, or the calm set under reduced motion (`references/craft.md`, section 2). A recipe never names a duration of its own, apart from story time in a reel or a demo.
 
 ## Press
 
@@ -834,7 +834,7 @@ b.addEventListener("click", () => { const t = settle.now(); if (phase(t)) return
 
 ## Camera
 
-Changes screen, in a reel. The camera sizes each state to about 70 % of the frame, moves to the next on the register's `morph`, edges closer by 2 % a second while a state holds, and drifts by a pixel or two. The drift's waves divide the loop evenly and stay away from 0.2 Hz, a rate people find uncomfortable, so the reel ends on its opening frame.
+Changes screen, in a reel. The camera sizes each state to about 70 % of the frame, moves to the next on the register's `morph`, edges closer by 2 % a second while a state holds, and drifts by a pixel or two. The drift's waves divide the loop evenly, so the reel ends on its opening frame, and stay away from 0.2 Hz, a rate Apple's Human Interface Guidelines on motion warn against.
 
 ```html recipe
 <div class="cm" role="img" aria-label="A camera framing three cards in turn"><div class="cm-w"><i style="left: 20px; top: 40px; width: 90px; height: 56px"></i><i style="left: 170px; top: 20px; width: 130px; height: 110px"></i><i style="left: 60px; top: 190px; width: 220px; height: 80px"></i></div></div>
@@ -878,7 +878,3 @@ const reel = settle.timeline(D, (t) => {
 window.reel = reel;
 </script>
 ```
-
-## Credits
-
-The release speed, the momentum threshold and the rubber band follow Emil Kowalski's apple-design and review-animations skills ([emilkowalski/skills](https://github.com/emilkowalski/skills), MIT). The split between moves that may overshoot and colour that never does follows Material Design's motion physics, and the 0.2 Hz caution Apple's Human Interface Guidelines on motion.

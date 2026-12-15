@@ -1,16 +1,20 @@
 # Directions
 
-A direction dresses the piece: its material, where it sits on the page, and its one ornament. The request sets the piece's form, and no direction changes it. The dealer deals Card, Instrument and Cut paper, Cut paper at half weight and never twice running; Card and Cut paper also frame reels. The rest come only when the request asks for them (`references/words.md`, `--direction`): Whole screen for a screen, In place for a piece whose place the request names, Glass for glass, Scene for a reel set in a place, and System, Editorial, Split and Stationery for their contexts. Build from the dealt direction's section below. The sheet still supplies every colour, face, corner and shadow. A direction adds layout, drawing and tints of the sheet's own colours.
+A direction dresses the piece: its material, where it sits on the page, and its one ornament. Build from the dealt direction's section below.
+
+- **Dealt:** Card, Instrument and Cut paper. Cut paper comes at half weight and never twice running; Card and Cut paper also frame reels.
+- **On request only** (`references/words.md`, `--direction`): Whole screen for a screen, In place for a piece whose place the request names, Glass for glass, Scene for a reel set in a place, and System, Editorial, Split and Stationery for their contexts.
+- **What a direction adds:** layout, drawing and tints of the sheet's own colours. The sheet still supplies every colour, face, corner and shadow.
 
 ## Every direction
 
 - **The subject's idea comes first.** In the brief, say what this direction becomes for this subject: Instrument for a plant shop's price filter is a ruler of prices with a tick every £5; Stationery for a booking reel is the restaurant's printed menu. Two pieces in one direction still differ because their subjects differ.
-- **The request sets the form.** The structure's file in `references/kinds/` says what comes back: a control at its real size, a composite as one card or panel. No direction changes that: a widget stays one widget, and a full screen comes only when the request asks for a screen. A direction dresses the object and never turns it into another one: a phone, a laptop or another device is drawn as the device, with its bezel, screen and sensor housing, and a chart stays a chart. A drawn device keeps a real one's proportions and scales as one piece; its screen is a rectangle of its own inside the case, the content takes the screen's shape and is cropped, never stretched, and a camera cutout sits above the content (after ibelick's device-frames). The ground around the piece stays plain, and pictures go inside the piece, where its content needs them. Variety comes from the look and from how the parts sit inside the piece.
+- **The object stays itself.** A direction dresses the object and never turns it into another one: a chart stays a chart, and a phone, a laptop or another device is drawn as the device, with its bezel, screen and sensor housing. A drawn device keeps a real one's proportions and scales as one piece; its screen is a rectangle of its own inside the case, the content takes the screen's shape and is cropped, never stretched, and a camera cutout sits above the content (after ibelick's device-frames).
 - **Tints come only from the sheet**: `color-mix(in srgb, var(--accent) 18%, var(--ground))`, or ink, surface and inset mixed the same way, at 6 to 40 %. No new hues, and no gradients across hues.
 - **The direction owns the page.** Its `body` and `#piece` rules replace the base page's centring.
 - **Phone first.** Every layout holds at 360 px, and two columns stack below 720 px.
-- **The motion stays the recipes'.** One signature moment; what the direction draws stays still while the piece moves, unless the drawing is the signature.
-- **Pictures.** The dealt imagery mode says how they are drawn: flat shapes, lines, pixels, or the person's photos. With no photo, draw only what code draws crisply: the subject's place as a map or a plan, its own words or numbers set very large, or its objects as flat shapes. Draw in three levels: big shapes that read at a glance, middle ones that say what the thing is, and two or three small details that reward a closer look (after taste-skill). Never a landscape: hills, skies, water and piers drawn in code read as clip art. Put the drawing where the person's photo can replace it, and name that element in the hand-over. When the person asks for a real photo and has none, `scripts/photo.mjs` fetches one openly licensed photo of the subject's world, and the piece shows its credit line; it never stands in for the person's own product, place or people. Glass and Scene, which paint a picture behind the piece, come only when the request asks for them.
+- **The motion stays the recipes'.** What the direction draws stays still while the piece moves, unless the drawing is the signature.
+- **Pictures.** They go inside the piece, where its content needs them. The dealt imagery mode says how they are drawn: flat shapes, lines, pixels, or the person's photos. With no photo, draw only what code draws crisply: the subject's place as a map or a plan, its own words or numbers set very large, or its objects as flat shapes. Draw in three levels: big shapes that read at a glance, middle ones that say what the thing is, and two or three small details that reward a closer look (after taste-skill). Never a landscape: hills, skies, water and piers drawn in code read as clip art. Put the drawing where the person's photo can replace it, and name that element in the hand-over. When the person asks for a real photo and has none, `scripts/photo.mjs` fetches one openly licensed photo of the subject's world, and the piece shows its credit line; it never stands in for the person's own product, place or people. Glass and Scene, which paint a picture behind the piece, come only when the request asks for them.
 - **Reduced motion and reduced transparency** hold in every direction.
 
 ## Card
@@ -95,7 +99,7 @@ body { margin: 0; padding: 32px 20px 56px; }
 .head { margin: 8px 0 12px; font-size: clamp(34px, 9vw, 64px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
 .stand { margin: 0; max-width: 36ch; font-size: 19px; line-height: 1.45; color: var(--muted); }
 figure { margin: 28px 0 24px; }
-figcaption { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--inset); font-size: 13px; color: var(--muted); } /* settle-allow: border (a caption's rule, not a card's edge) */
+figcaption { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--inset); font-size: 13px; color: var(--muted); } /* settle-allow: border (the rule above a caption) */
 .body p { max-width: 62ch; font-size: 17px; line-height: 1.6; }
 ```
 
@@ -211,7 +215,3 @@ body { margin: 0; background: color-mix(in srgb, var(--inset) 55%, var(--ground)
 .row { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 16px; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 10%, transparent); }
 .row:last-child { box-shadow: none; }
 ```
-
-## Sources
-
-The sections follow the order of a DESIGN.md file, the format Google Stitch introduced for handing an agent a design. Glass and System follow Apple's iOS 27 and macOS 27 UI kits (Materials, Sliders, Segmented Controls) and the material rules in Emil Kowalski's apple-design skill (MIT); settle ships none of Apple's assets. Scene and Editorial put into practice the frontend-design skill's advice to commit to one direction drawn from the subject (Anthropic, Apache 2.0).

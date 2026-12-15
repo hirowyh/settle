@@ -47,10 +47,8 @@ The data as a plain array in the piece's script, or from the project's own sourc
 
 ## Pitfalls
 
-These made the baseline's charts its worst pages:
+These made the worst charts among pages a model built with no skill:
 
-- Gradient fills and rainbow palettes. Flat ink with one accent reads stronger.
-- Glow on lines and dots.
 - A legend far from the data. Label the marks, or put the legend's words in the readout.
 - Tooltips that lag behind the pointer, or that cover the marks next to the one they name.
 - Axis labels under 11px, and labels on every gridline.

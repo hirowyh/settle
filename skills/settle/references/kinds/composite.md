@@ -30,7 +30,7 @@ Photos come from the person: cover art. Without them, draw in code as `reference
 
 ## Pitfalls
 
-From the baseline's widgets:
+From the widgets a model built with no skill:
 
 - The motion and depth die once it loads: flat cards, hover-only effects, nothing ticks.
 - The SaaS card kit: identical rounded panels under one grey shadow, an icon in a circle on each.

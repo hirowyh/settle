@@ -25,7 +25,9 @@ Run it in your project's folder, or add `-g` to use settle in every project. In 
 /plugin install settle --marketplace hirowyh/settle
 ```
 
-To have it update itself, open `/plugin`, go to Marketplaces, pick settle and choose Enable auto-update. Then ask your agent for what you want, such as "make a switch that feels really nice to click". settle writes the piece in the project's own code and style, with no new packages. Anywhere else, you get one HTML file that opens in any browser.
+Then ask your agent for what you want, such as "make a switch that feels really nice to click". settle writes the piece in the project's own code and style, with no new packages. Anywhere else, you get one HTML file that opens in any browser.
+
+To keep the plugin up to date, open `/plugin`, go to Marketplaces, pick settle and choose Enable auto-update.
 
 ## The same request, with and without settle
 
@@ -84,6 +86,7 @@ settle writes every rule in its own words, and takes ideas and some values from 
 - [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
 - [impeccable](https://github.com/pbakaus/impeccable)
 - [Vercel's web interface guidelines](https://github.com/vercel-labs/web-interface-guidelines)
+- [ibelick's skills](https://github.com/ibelick/skills)
 - [Anthropic's frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
 
 Google Stitch's DESIGN.md format and Apple's iOS 27 and macOS 27 UI kits shaped its layouts, and it ships none of their assets. [`skills/settle/NOTICE.md`](skills/settle/NOTICE.md) says what came from each project and holds their licence texts.

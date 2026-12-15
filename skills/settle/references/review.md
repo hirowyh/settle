@@ -45,7 +45,7 @@ Open `sheet.png` and look at it. Judge the frames against the rubric below, fix,
 
 ## 3. The rubric
 
-A piece passes when every line holds.
+A piece passes when every line holds. Anything on the banned list in `references/craft.md` fails the piece unless the request names it.
 
 | Criterion | Holds when | Fails when |
 | --- | --- | --- |
@@ -57,28 +57,12 @@ A piece passes when every line holds.
 | Signature moment | One physical touch that surprises and reads at once | None, or five competing for attention |
 | Legibility at rest | The settled frame reads at phone size: text 11px or more, contrast 4.5:1 for labels, nothing clipped | Grey on grey, text cut by its container, a tooltip over the data |
 
-## 4. Instant fails
-
-From a review of 24 pages a capable model built with no skill. Any one of these fails the piece unless the request asked for it by name:
-
-- A template layout, such as a hero over identical cards.
-- Garish gradients: several hues in a fill, a chart or a text.
-- A black or loud pink ground for a subject that does not call for it.
-- A frosted panel over coloured blobs.
-- Confetti or particles.
-- Motion with no depth: flat slides with no spring, no shadow and no change of light.
-
-## 5. What reads wrong, and the fix
+## 4. What reads wrong, and the fix
 
 | In the frames | Fix |
 | --- | --- |
-| A shape passes through a muddy grey on its way from black to white | Keep each shape's colour. Grow the new container out from behind the old shape, or change colour with a flood from a point |
-| Corners balloon or squash mid-morph | Spring the real radius; a pill's radius is half its height. Never animate from a 999px sentinel |
 | Content pops or cuts between states | Lay each state's content out inside the shape at its final size; swap it through a blur |
 | A fold shows a plain slab | Blur the content out first, then shrink the container; let the persistent object carry on |
-| Everything lands at once | Stagger arrivals 37 ms (rows) or 67 ms (labels) |
-| The overshoot wobbles | Bounce 0.2 or less; 0.3 for the signature moment only |
-| Numbers crossfade or jiggle | Odometer columns in tabular figures; only the changing columns turn |
 | A readout covers its neighbours | Pin it to a line above the tallest mark and move it along that line |
 | Text under 11px at phone width | Reflow the layout at 360px or drop words; scaling a whole scene down shrinks its text |
 | The page scrolls sideways on a phone | Let rows wrap, cap widths with `max-width: 100%`, check fixed pixel widths |
