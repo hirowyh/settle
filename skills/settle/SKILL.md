@@ -23,7 +23,7 @@ Paths below are relative to this file's folder. Run every script from the workin
 4. **Build it where the piece goes.**
    - **No project:** one HTML file built on `assets/page.html`, or `assets/reel.html` for a reel. It holds the sheet, the direction's page rules, the kernel (`assets/kernel.js`) pasted whole into the head's module script, and the recipes from `references/motion.md` that the piece needs.
    - **A project:** a component in the project's framework and styling, the kernel copied in once as a module, the sheet in the project's global stylesheet. `references/stacks/` has one note per stack.
-   - **Motion for a piece that already exists:** keep its markup and its look, and give each of its changes the move the grammar names (`references/craft.md`, section 3), through the gate.
+   - **Motion for a piece that already exists:** keep its markup and its look, and give each of its changes the move the grammar names (`references/craft.md`, section 3), through the gate. What its look gets wrong goes in the hand-over as an offer.
    - The structure's file in `references/kinds/` says which recipes to start from, by the kind of change each part makes.
 5. **Check it.** As `references/review.md` describes: lint a standalone file, and shoot frames with snap.mjs, on the file or on the project's dev server. Fix what reads wrong in the contact sheet and shoot again, three rounds at most. A check that misbehaves, such as a drag snap cannot land or a server that will not start, gets two tries; then hand over with it named as unchecked.
 6. **Hand it over** (below).
@@ -63,6 +63,7 @@ Reply with:
 - Two or three things to try: "drag the knob past the end", "press Tab, then the arrow keys".
 - Two knobs to tweak, named as they appear at the top of the script.
 - Where their photo goes, when a drawing stands in for one: the element to swap for an `<img>` of theirs.
+- For a piece they already had, the look fixes you would make, one line each and five at most: what breaks a rule that holds in every look, such as more than one headline figure, text under its contrast, coloured words, small tracked capitals or em dashes joining copy. Make them only when the person says yes.
 - What went unchecked, if anything, such as Safari on a real phone.
 - An offer to re-deal one part of the look (`node scripts/deal.mjs --redeal palette`), and for a vague request three variants behind a switcher.
 
