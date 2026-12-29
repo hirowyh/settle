@@ -1,0 +1,23 @@
+{
+  "name": "hirowyh-settle",
+  "interface": {
+    "displayName": "Settle by hirowyh",
+    "shortDescription": "Build UI with natural motion"
+  },
+  "plugins": [
+    {
+      "name": "settle",
+      "description": "Interface that moves well, from a plain description.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "source": {
+        "source": "local",
+        "path": "./dist/codex/settle"
+      },
+      "category": "developer tools",
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    }
+  ]
+}

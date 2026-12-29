@@ -1,0 +1,34 @@
+{
+  "name": "settle",
+  "version": "0.1.0",
+  "description": "Interface that moves well, from a plain description.",
+  "author": {
+    "name": "hirowyh",
+    "url": "https://github.com/hirowyh"
+  },
+  "homepage": "https://github.com/hirowyh/settle",
+  "repository": "https://github.com/hirowyh/settle",
+  "license": "Apache-2.0",
+  "keywords": [
+    "animation",
+    "motion",
+    "ui",
+    "frontend",
+    "design"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Settle",
+    "shortDescription": "Build UI with natural motion",
+    "longDescription": "Describe a control, chart, widget, or short demo. Settle builds it in your project or as a standalone HTML file.",
+    "developerName": "hirowyh",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/hirowyh/settle",
+    "defaultPrompt": [
+      "Make a switch that feels really nice to click."
+    ]
+  }
+}
