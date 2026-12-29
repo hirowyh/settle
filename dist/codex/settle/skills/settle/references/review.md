@@ -39,9 +39,9 @@ The rest of `references/craft.md`'s gotchas are checked by eye on the frames. Sh
 - **Arrival**: 0, 0.1, 0.2, 0.4 and 0.8 s.
 - **Each interaction**: just before it, 0.05 and 0.12 s after it (mid-move), and 0.6 s after it (settled). Drags: `drag <selector> dx,dy seconds`, with shots during the drag and after the release.
 - **At rest**: one frame after everything has settled.
-- **A reel**: frame 0, the middle of each morph, each held state, and `DURATION − 0.01`.
+- **A reel**: frame 0, 0.2 s before each change, where its cause must already show, the middle of each morph, each held state, and `DURATION − 0.01`.
 
-Open `sheet.png` and look at it. Judge the frames against the rubric below, fix, and shoot again. When no browser is available, read the code against the rubric and say in the hand-over that the frames went unchecked.
+Open `sheet.png` and look at it. Judge the frames against the rubric below, fix, and shoot again, three rounds at most. When no browser is available, read the code against the rubric and say in the hand-over that the frames went unchecked.
 
 ## 3. The rubric
 
@@ -51,7 +51,7 @@ A piece passes when every line holds. Anything on the banned list in `references
 | --- | --- | --- |
 | Hierarchy | One element is clearly first: a big number, a title, the primary action. The eye lands there at rest | Everything has the same weight; the headline competes with labels |
 | Colour restraint | One ground, one ink, one or two accents; the accent marks the one thing that matters now | Gradients, glows, rainbow categories, a second accent with no job |
-| Motion feel | Each state is made from the last, springs settle after a slight overshoot or none, retargets keep their speed, the hand leads | Cuts, crossfades, wobble, linear slides, lag behind the pointer, everything at once |
+| Motion feel | Each state is made from the last, springs settle after a slight overshoot or none, retargets keep their speed, the hand leads | Cuts, crossfades, wobble, linear slides, lag behind the pointer, a showcase or reel that changes everything at once |
 | Interaction | Pointer, touch and keys all work; focus is visible; every control answers a press | A control that only hovers, a drag that ignores touch, no keyboard path |
 | Real content | Plausible names, values, dates and times; the action keeps its name | Placeholders, round numbers, emoji as icons |
 | Signature moment | One physical touch that surprises and reads at once | None, or five competing for attention |
@@ -66,7 +66,7 @@ A piece passes when every line holds. Anything on the banned list in `references
 | A readout covers its neighbours | Pin it to a line above the tallest mark and move it along that line |
 | Text under 11px at phone width | Reflow the layout at 360px or drop words; scaling a whole scene down shrinks its text |
 | The page scrolls sideways on a phone | Let rows wrap, cap widths with `max-width: 100%`, check fixed pixel widths |
-| The piece looks frozen until hovered | Add the live element: a draw-in on arrival, a ticking value, a readout that follows the pointer |
+| The piece looks frozen until hovered | Add the live element: a draw-in on arrival or a ticking value |
 | Shadows look grey and dirty | Use the sheet's `--shadow` and `--shadow-lift`, below the object only |
 | The ground looks like every generated page | Redeal the palette, or take the subject's own colours; check the brief against what any similar request would get |
 | The focus ring is missing, or a heavy rectangle | 2px in the ink, offset 3–4px, rounded to match the element |

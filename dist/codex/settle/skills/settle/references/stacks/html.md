@@ -4,7 +4,7 @@ These entries come from `assets/kernel.js` and `references/motion.md`; no MDN pa
 
 ### 1. The default: one file
 - **Severity** High
-- **Do** With no project, write one self-contained `.html` file named for the piece (`switch.html`), from `assets/page.html`. The sheet goes in a `<style>`, the kernel in a `<script type="module">` in the head, so it runs before every module script in the body, the recipes' own scripts included.
+- **Do** With no project, write one self-contained `.html` file named for the piece (`switch.html`), from `assets/page.html`, or `assets/reel.html` for a reel. The sheet goes in a `<style>`, the kernel in a `<script type="module">` in the head, so it runs before every module script in the body, the recipes' own scripts included.
 - **Don't** Split it into `.css` and `.js` files, add a build step, or link a CDN library.
 ```html
 <head>
@@ -34,7 +34,7 @@ These entries come from `assets/kernel.js` and `references/motion.md`; no MDN pa
 - **Don't** Start a loop per element, query the DOM inside the loop, or animate with CSS `transition` or `@keyframes` next to the loop on the same property.
 ```html
 <script type="module">
-  const R = settle.register("crisp"), b = document.querySelector(".pr"), dip = settle.track(1, R.pop);
+  const R = settle.register(), b = document.querySelector(".pr"), dip = settle.track(1, R.pop);
   b.addEventListener("pointerdown", () => dip.set(0.97, settle.now()));
   for (const e of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(e, () => dip.set(1, settle.now()));
   (function draw() { b.style.transform = `scale(${dip.value(settle.now())})`; requestAnimationFrame(draw); })();
@@ -44,7 +44,7 @@ These entries come from `assets/kernel.js` and `references/motion.md`; no MDN pa
 
 ### 5. Pointer, touch, keys
 - **Severity** High
-- **Do** `<button type="button">` for actions, `role="switch"` with `aria-checked` for toggles, `<input type="range">` for sliders. Act on `click`; it fires from pointer, keys and assistive tools. Drags use pointer events and `el.setPointerCapture(e.pointerId)` on down, with `touch-action` set on the element. Keep `:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }` from the base page.
+- **Do** `<button type="button">` for actions, `role="switch"` with `aria-checked` for toggles, `<input type="range">` or `role="slider"` for sliders. Act on `click`; it fires from pointer, keys and assistive tools. Drags use pointer events and `el.setPointerCapture(e.pointerId)` on down, with `touch-action` set on the element. Keep `:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }` from the base page.
 - **Don't** Use `<div onclick>`, `mousedown`/`touchstart` pairs, or `outline: none`.
 
 ### 6. The sheet and the base page

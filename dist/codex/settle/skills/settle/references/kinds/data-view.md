@@ -19,7 +19,7 @@ The data as a plain array in the piece's script, or from the project's own sourc
 
 | Chart | Arrives as |
 | --- | --- |
-| Bars | each bar rises from the baseline in order, 37 ms apart, on the morph spring |
+| Bars | each bar rises from the baseline in order, 20 ms apart, on the morph preset |
 | Line | the line draws itself on the glide curve; the area below follows with a clip |
 | Ring | the arc draws from the top to its value while the number ticks |
 | Donut | segments draw in order around the ring; the centre number ticks |
@@ -27,10 +27,10 @@ The data as a plain array in the piece's script, or from the project's own sourc
 
 ## Colour
 
-- Marks are the ink, or the ink at stepped strengths (100, 70, 45, 25 %) when categories need telling apart. The accent goes on the mark in focus or the one category that matters.
-- A donut of five categories is five ink steps with gaps between segments; the focused segment takes the accent, moves out 3px and puts its number in the centre.
+- Marks are the ink, or the ink at stepped strengths (100, 70, 45, 25 %), each labelled, when categories need telling apart. The accent goes on the mark in focus or the one category that matters.
+- A donut of five categories is the accent and the four ink steps, with gaps between segments; the focused segment moves out 3px and puts its number in the centre.
 - A second series, when the chart compares two, takes the second accent or a dashed ink line.
-- Every shade stands for something in the data. A range of values, such as a heatmap's, steps one colour from light to dark. Past five categories, label the marks and add no more steps.
+- Every shade stands for something in the data. A range of values, such as a heatmap's, steps one colour from light to dark. Past five categories, add no more steps.
 
 ## Honest marks
 
@@ -56,7 +56,7 @@ These made the worst charts among pages a model built with no skill:
 
 ## Recipes to start from
 
-By the kind of change each part makes (`references/craft.md`, section 3), so a request nobody wrote a recipe for still finds its moves.
+By the kind of change each part makes (`references/craft.md`, section 3).
 
 | The view | Kind of change | Recipes in `references/motion.md` |
 | --- | --- | --- |
