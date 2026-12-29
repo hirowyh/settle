@@ -1,0 +1,47 @@
+skills/settle/SKILL.md
+  s_b3a713f25bfdd6::t_70deb7f34de4d0 17,26,28,37,66,76
+skills/settle/references/craft.md
+  s_b3a713f25bfdd6::t_914fc30adcc238 67,80,94,128
+skills/settle/references/directions.md
+  s_b3a713f25bfdd6::t_0362e14138bfde 14,126
+skills/settle/references/kinds/composite.md
+  s_b3a713f25bfdd6::t_6b654563445aee 43
+skills/settle/references/kinds/control.md
+  s_b3a713f25bfdd6::t_2ecdadb86dd18a 37
+skills/settle/references/kinds/data-view.md
+  s_b3a713f25bfdd6::t_533025d77b7233 22,30-31,33,59
+skills/settle/references/kinds/flow.md
+  s_b3a713f25bfdd6::t_9607560d3eebc7 26,29,52
+skills/settle/references/motion.md
+  s_b3a713f25bfdd6::t_d691feed1662b9 3,59,172,410-411,807,838,847,874,876-877
+skills/settle/references/review.md
+  s_b3a713f25bfdd6::t_1e30b9808cff34 42,44,69
+skills/settle/references/stacks/astro.md
+  s_b3a713f25bfdd6::t_3b40f63a140f68 50
+skills/settle/references/stacks/html.md
+  s_b3a713f25bfdd6::t_e569907f6991a2 7,37,47
+skills/settle/references/stacks/svelte.md
+  s_b3a713f25bfdd6::t_80aa704e1ff4d7 51
+skills/settle/references/stacks/vue.md
+  s_b3a713f25bfdd6::t_1b7dc4bf35d83c 51
+skills/settle/references/tokens.md
+  s_b3a713f25bfdd6::t_8219425adde235 7-11,21,33
+skills/settle/references/words.md
+  s_b3a713f25bfdd6::t_ae8f4a085983ed 34,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a7a1c291d779e8edc04ee5f97000ee2d457ab43",
+  "prompts": {},
+  "sessions": {
+    "s_b3a713f25bfdd6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dfb6146d-9ff2-4d96-bdf7-addcee38b52c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    }
+  }
+}
