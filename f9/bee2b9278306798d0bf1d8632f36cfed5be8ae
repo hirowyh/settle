@@ -1,0 +1,25 @@
+dist/codex/settle/skills/settle/assets/reel.html
+  s_0a13d53918882b::t_e9b83441007e5c 76,102-107,114
+dist/codex/settle/skills/settle/references/kinds/flow.md
+  s_0a13d53918882b::t_d2f7a26876eee3 29
+skills/settle/assets/reel.html
+  s_0a13d53918882b::t_a1c61d4222786c 76,102-107,114
+skills/settle/references/kinds/flow.md
+  s_0a13d53918882b::t_420036b7b7037e 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f9bee2b9278306798d0bf1d8632f36cfed5be8ae",
+  "prompts": {},
+  "sessions": {
+    "s_0a13d53918882b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "307e1c2f-d409-4c09-a0c1-067c73ce13e6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    }
+  }
+}
