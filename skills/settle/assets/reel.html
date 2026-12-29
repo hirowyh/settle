@@ -73,7 +73,7 @@ const WORLD = { w: 1000, h: 1000 };
 
 // Camera keys: { t, scale, x, y } in world units; it glides from key to key.
 const CAMERA = [{ t: 0, scale: 1, x: 500, y: 500 }];
-// Cursor path: { t, x, y, press } in world units; a press dips the cursor for a moment.
+// Cursor path: { t, x, y, press } in world units; a press dips the cursor for a moment. Left empty, the reel has no cursor.
 const CURSOR = [{ t: 0, x: 760, y: 820 }];
 
 function between(keys, t) {
@@ -99,16 +99,19 @@ function render(t) {
   const { s, cx, cy } = cameraAt(t);
   camera.style.transform = `scale(${s}) translate(${WORLD.w / 2 - cx}px, ${WORLD.h / 2 - cy}px)`;
 
-  const cur = between(CURSOR, t);
-  const x = cur.a.x + (cur.b.x - cur.a.x) * cur.u, y = cur.a.y + (cur.b.y - cur.a.y) * cur.u;
-  const pressed = CURSOR.some((k) => k.press && t >= k.t && t < k.t + 0.1);
-  cursor.style.transform = `translate(${x}px, ${y}px) scale(${pressed ? 0.87 : 1})`;
+  if (cursor && CURSOR.length) {
+    const cur = between(CURSOR, t);
+    const x = cur.a.x + (cur.b.x - cur.a.x) * cur.u, y = cur.a.y + (cur.b.y - cur.a.y) * cur.u;
+    const pressed = CURSOR.some((k) => k.press && t >= k.t && t < k.t + 0.1);
+    cursor.style.transform = `translate(${x}px, ${y}px) scale(${pressed ? 0.87 : 1})`;
+  }
 
   // The reel's scene: set every style from t.
 }
 
 const stage = document.getElementById("stage"), world = document.getElementById("world");
 const camera = document.getElementById("camera"), cursor = document.getElementById("cursor");
+if (cursor && !CURSOR.length) cursor.remove();
 stage.style.setProperty("--aspect", WORLD.w / WORLD.h);
 world.style.width = WORLD.w + "px";
 world.style.height = WORLD.h + "px";
