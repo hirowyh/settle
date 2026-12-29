@@ -48,7 +48,7 @@ import settle from "$lib/settle"; // SvelteKit alias; a relative path in plain S
 
 ### 5. Pointer, touch, keys
 - **Severity** High
-- **Do** `<button type="button">` for actions, `role="switch"` with `aria-checked` for toggles, `<input type="range">` for sliders. Act on `click`. Drags use pointer events and `el.setPointerCapture(e.pointerId)` on down, with `touch-action` set on the element. Keep `:focus-visible` in the stylesheet.
+- **Do** `<button type="button">` for actions, `role="switch"` with `aria-checked` for toggles, `<input type="range">` or `role="slider"` for sliders. Act on `click`. Drags use pointer events and `el.setPointerCapture(e.pointerId)` on down, with `touch-action` set on the element. Keep `:focus-visible` in the stylesheet.
 - **Don't** Use `<div onclick>`, or mouse-only and touch-only handlers.
 
 ### 6. The sheet

@@ -31,7 +31,7 @@ A complaint about a piece, theirs or one settle built, names a fault; the row na
 
 | They write | They mean | Do |
 | --- | --- | --- |
-| it lags, it's slow, sluggish, it takes forever | I pressed and nothing happened | The press lands at once (0.97 on `pointerdown`), and what the person changed shows within 0.1 s, before any reply comes back; the crisp register. A real wait past 1 s says it is working (`craft.md`, Fixed rules 13) |
+| it lags, it's slow, sluggish, it takes forever | I pressed and nothing happened | The press lands at once (0.97 on `pointerdown`), and what the person changed shows within 0.1 s, before any reply comes back unless it can't be taken back, such as pay; the crisp register. A real wait past 1 s says it is working (`craft.md`, Fixed rules 13) |
 | it gets stuck, it freezes, it stops responding, it won't let go | something stayed where I left it | 1.5 s after the last touch nothing moves or follows the pointer, a press mid-move turns the move around, and Escape or a tap outside closes what is open (`craft.md`, Fixed rules 12) |
 | too cluttered, too busy, too many buttons, overwhelming | I can't see what matters | At rest, one main action and at most two others show; the rest opens from one control, such as More, and folds back into it. The main action is the only filled button |
 | confusing, I don't know what to press, what does this do | the buttons don't say what happens | Each button says what happens in two to four words, verb first ("Save draft", "Send to Avery"), and keeps that name through its states: "Upload" becomes "Uploading", then "Uploaded". What acts looks pressable; what only shows never does |
@@ -53,7 +53,7 @@ A complaint about a piece, theirs or one settle built, names a fault; the row na
 | They write | Do |
 | --- | --- |
 | for my landing page, hero, website header | A showcase: full motion; a reel or a live piece at hero scale; calm loop |
-| for twitter, X, product hunt, promo, launch | A reel, square (1:1) unless they name a shape, 8–12 s, looping, ending on the product's name; offer the MP4 export |
+| for twitter, X, product hunt, promo, launch | A reel, square (1:1) unless they name a shape, looping, ending on the product's name; offer the MP4 export |
 | for a presentation, a slide, a pitch, for my boss | The room should get the point at once: large type, a clear headline number and arrival choreography. A chart takes `--direction split`, its takeaway in one large line beside it; a reel is 16:9 |
 | for my app, in my app, settings screen | Product motion: Emil Kowalski's frequency rule (`craft.md`) decides how much moves |
 | for my portfolio | A showcase: one signature moment, built to be looked at closely |

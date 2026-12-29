@@ -1,6 +1,6 @@
 # Motion recipes
 
-One motion per recipe, each about 30 lines and runnable as it stands. Colours come only from the sheet's variables and timings only from the register, so a recipe reads right in every look and every register. `references/craft.md` says which kind of change takes which recipe and why; build a piece by taking the recipes its changes need and giving them the piece's content.
+One motion per recipe, each about 30 lines and runnable as it stands. Colours come only from the sheet's variables and timings only from the register, so a recipe reads right in every look and every register. `references/craft.md` says which kind of change takes which recipe and why; build a piece by taking the recipes its changes need, giving them the piece's content and merging their loops into one.
 
 ## The sheet
 
@@ -56,7 +56,7 @@ b.addEventListener("pointerdown", down);
 for (const e of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(e, up);
 b.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) down(); });
 b.addEventListener("keyup", up);
-b.addEventListener("click", () => (b.textContent = "Saved"));
+b.addEventListener("click", () => (b.textContent = "Saved")); // in a piece, the label changes by Blur swap
 (function draw() { b.style.transform = `scale(${dip.value(settle.now())})`; requestAnimationFrame(draw); })();
 </script>
 ```
@@ -169,7 +169,7 @@ document.querySelector(".lb-b").addEventListener("click", () => (t0 = Math.ceil(
 
 ## Blur swap
 
-Swaps content. A label changes through a short blur: the old one leaves first and the new one follows, so the two never show at once.
+Swaps content. A label changes through a short blur: the old one leaves first and the new one follows, so the two never show at once. In a reel's cascade (`craft.md`, Fixed rules 6) each label takes `settle.move(t - start - row * 0.022, R.pop, 0, 1)` in place of the track.
 
 ```html recipe
 <button class="bs" type="button" aria-pressed="false"><span>Follow</span><span aria-hidden="true">Following</span></button>
@@ -407,7 +407,8 @@ Changes a value. Two handles on one track: each follows its own pointer, so two 
 <script type="module">
 const R = settle.register(), tr = document.querySelector(".rg-t"), hs = [...tr.querySelectorAll("b")], fill = tr.querySelector(".rg-f"), out = document.querySelector(".rg-v");
 const MAX = 480, STEP = 10, val = [60, 220], pos = val.map((n) => settle.track(n, R.morph)), hand = [null, null], grab = [0, 0]; let pend = null;
-const span = () => Math.max(1, tr.clientWidth - 12), toX = (n) => (n / MAX) * span(), toV = (e) => ((e.clientX - tr.getBoundingClientRect().left - 6) / span()) * MAX;
+let span = 1; const fit = () => (span = Math.max(1, tr.clientWidth - 12)); fit(); new ResizeObserver(fit).observe(tr);
+const toX = (n) => (n / MAX) * span, toV = (e) => ((e.clientX - tr.getBoundingClientRect().left - 6) / span) * MAX;
 const lim = (i) => (i ? [val[0] + STEP, MAX] : [0, val[1] - STEP]);
 function put(i, to, held) {
   const t = settle.now(), [a, b] = lim(i), c = Math.min(b, Math.max(a, to));
@@ -803,7 +804,7 @@ document.querySelector(".tw-b").addEventListener("click", () => (at = settle.now
 
 ## Check
 
-Confirms and waits. A button narrows into a loader and the loader becomes a check that draws itself; then the button comes back. Each phase is a function of time from the press, and a screen reader hears "Paying" and then "Paid". Inside a project the phases follow the real reply (`craft.md`, Fixed rules 13): the loader comes only once the reply runs 1 s late, the check draws when the reply lands, and a failed reply brings the button back with one line saying why.
+Confirms and waits. A button narrows into a loader and the loader becomes a check that draws itself; then the button comes back. Each phase is a function of time from the press, and a screen reader hears "Paying" and then "Paid". Inside a project the phases follow the real reply (`craft.md`, Fixed rules 13): "Paying…" takes the label's place by a blur swap once the reply has taken 1 s, the check draws when the reply lands, and a failed reply brings the button back with one line saying why.
 
 ```html recipe
 <button class="ck" type="button"><span>Pay £3.60</span><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="11"/><path d="M-8 0 L-2.5 5.5 L8 -6" pathLength="1"/></svg></button>
@@ -834,7 +835,7 @@ b.addEventListener("click", () => { const t = settle.now(); if (phase(t)) return
 
 ## Camera
 
-Changes screen, in a reel. The camera sizes each state to about 70 % of the frame, moves to the next on the register's `morph`, edges closer by 2 % a second while a state holds, and drifts by a pixel or two. The drift's waves divide the loop evenly, so the reel ends on its opening frame, and stay away from 0.2 Hz, a rate Apple's Human Interface Guidelines on motion warn against.
+Changes screen, in a reel. The camera sizes each state to about 70 % of the frame, moves to the next on the register's `morph`, edges closer by 2 % a second while a state holds, and drifts by a pixel or two; through a before-and-after it holds still. The drift's waves divide the loop evenly, so the reel ends on its opening frame, and stay away from 0.2 Hz, a rate Apple's Human Interface Guidelines on motion warn against.
 
 ```html recipe
 <div class="cm" role="img" aria-label="A camera framing three cards in turn"><div class="cm-w"><i style="left: 20px; top: 40px; width: 90px; height: 56px"></i><i style="left: 170px; top: 20px; width: 130px; height: 110px"></i><i style="left: 60px; top: 190px; width: 220px; height: 80px"></i></div></div>
@@ -843,7 +844,7 @@ Changes screen, in a reel. The camera sizes each state to about 70 % of the fram
 .cm-w { position: absolute; left: 0; top: 0; width: 300px; height: 300px; transform-origin: 0 0; } .cm-w i { position: absolute; border-radius: calc(var(--radius) / 2); background: var(--ink); }
 </style>
 <script type="module">
-const R = settle.register(), world = document.querySelector(".cm-w"), boxes = [...world.children].map((b) => [b.offsetLeft, b.offsetTop, b.offsetWidth, b.offsetHeight]);
+const R = settle.register(), world = document.querySelector(".cm-w"), boxes = [[20, 40, 90, 56], [170, 20, 130, 110], [60, 190, 220, 80]]; // the cards' own numbers
 const HOLD = 1.5, N = boxes.length, D = N * HOLD, CREEP = 0.02;
 const frame = (i, k) => { const [x, y, w, h] = boxes[(i + N) % N]; return { s: Math.min(300 / w, 300 / h) * 0.7 * (1 + CREEP * k), x: x + w / 2, y: y + h / 2 }; };
 const reel = settle.timeline(D, (t) => {
@@ -870,10 +871,10 @@ Changes screen, in a reel. The old scene stays on screen, untouched, while the n
 </style>
 <script type="module">
 const R = settle.register(), [A, B] = document.querySelectorAll(".sh > div"), D = 4, FAR = Math.hypot(300, 200); // covers the far corner from anywhere
-const open = (el, at, t) => { const p = settle.move(t - at, R.fade, 0, 1), o = el.querySelector("i"); el.style.clipPath = `circle(${settle.flood(p, FAR)}px at ${o.offsetLeft + 7}px ${o.offsetTop + 7}px)`; };
+const open = (el, at, t, x) => (el.style.clipPath = `circle(${settle.flood(settle.move(t - at, R.fade, 0, 1), FAR)}px at ${x}px 99px)`); // x, 99: the middle of the other scene's dot
 const reel = settle.timeline(D, (t) => {
-  if (t < 3.5) { B.style.zIndex = 1; A.style.zIndex = 0; A.style.clipPath = "none"; open(B, 1.5, t); }   // B floods out of A's dot
-  else { A.style.zIndex = 1; B.style.zIndex = 0; B.style.clipPath = "none"; open(A, 3.5, t); }           // and A floods back out of B's
+  if (t < 3.5) { B.style.zIndex = 1; A.style.zIndex = 0; A.style.clipPath = "none"; open(B, 1.5, t, 57); }   // B floods out of A's dot
+  else { A.style.zIndex = 1; B.style.zIndex = 0; B.style.clipPath = "none"; open(A, 3.5, t, 243); }           // and A floods back out of B's
 }, { el: A.parentElement }); // sleeps while off-screen
 window.reel = reel;
 </script>

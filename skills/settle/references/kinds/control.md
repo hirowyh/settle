@@ -34,7 +34,7 @@ A heart that is liked can squash on the press, spring up with bounce 0.3 and rol
 
 ## Recipes to start from
 
-By the kind of change each part makes (`references/craft.md`, section 3), so a request nobody wrote a recipe for still finds its moves.
+By the kind of change each part makes (`references/craft.md`, section 3).
 
 | The control | Kind of change | Recipes in `references/motion.md` |
 | --- | --- | --- |
