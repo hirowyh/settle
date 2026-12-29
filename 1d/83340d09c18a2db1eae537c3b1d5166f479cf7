@@ -1,0 +1,81 @@
+dist/codex/settle/skills/settle/NOTICE.md
+  s_b3a713f25bfdd6::t_1b5a4e371de171 1-117
+dist/codex/settle/skills/settle/SKILL.md
+  s_b3a713f25bfdd6::t_b60f82d4a5a631 1-90
+dist/codex/settle/skills/settle/assets/kernel.js
+  s_627b0e4d761732::t_579a7c49b227c1 1-352
+dist/codex/settle/skills/settle/assets/reel.html
+  s_e018d66bf3ffae::t_e34cdc149be675 1-142
+dist/codex/settle/skills/settle/library/directions.json
+  s_b3a713f25bfdd6::t_a895a9c8a98983 1-13
+dist/codex/settle/skills/settle/references/craft.md
+  s_b3a713f25bfdd6::t_5506fbe841a5d5 1-168
+dist/codex/settle/skills/settle/references/directions.md
+  s_b3a713f25bfdd6::t_e531d8acecc158 1-217
+dist/codex/settle/skills/settle/references/kinds/composite.md
+  s_b3a713f25bfdd6::t_a447578eac0d68 1-52
+dist/codex/settle/skills/settle/references/kinds/control.md
+  s_b3a713f25bfdd6::t_f9fd80fd8b4aaa 37
+dist/codex/settle/skills/settle/references/kinds/data-view.md
+  s_b3a713f25bfdd6::t_01f8a17f13e59e 1-68
+dist/codex/settle/skills/settle/references/kinds/flow.md
+  s_b3a713f25bfdd6::t_c9874bf8b7cd12 1-61
+dist/codex/settle/skills/settle/references/motion.md
+  s_b3a713f25bfdd6::t_1519c89e712cc7 1-881
+dist/codex/settle/skills/settle/references/review.md
+  s_b3a713f25bfdd6::t_f9f24f8ad1d829 1-75
+dist/codex/settle/skills/settle/references/stacks/astro.md
+  s_b3a713f25bfdd6::t_3acb8251b41ed0 1-78
+dist/codex/settle/skills/settle/references/stacks/html.md
+  s_b3a713f25bfdd6::t_f07da342c5768b 1-74
+dist/codex/settle/skills/settle/references/stacks/react-next.md
+  s_b3a713f25bfdd6::t_e8f46e06a8a2d3 1-84
+dist/codex/settle/skills/settle/references/stacks/svelte.md
+  s_b3a713f25bfdd6::t_eb826f95dc65de 1-80
+dist/codex/settle/skills/settle/references/stacks/vue.md
+  s_b3a713f25bfdd6::t_8740ce33159762 1-78
+dist/codex/settle/skills/settle/references/tokens.md
+  s_b3a713f25bfdd6::t_1ea8bf7a0e91d6 1-51
+dist/codex/settle/skills/settle/references/words.md
+  s_b3a713f25bfdd6::t_3107de722fd45e 1-73
+dist/codex/settle/skills/settle/scripts/deal.mjs
+  s_b3a713f25bfdd6::t_4324a2b49ac536 1-264
+dist/codex/settle/skills/settle/scripts/export.mjs
+  s_e018d66bf3ffae::t_84935b23fa6a05 1-107
+dist/codex/settle/skills/settle/scripts/lint.mjs
+  s_b3a713f25bfdd6::t_589efa78ca9768 1-164
+dist/codex/settle/skills/settle/scripts/snap.mjs
+  s_627b0e4d761732::t_63856b0c3715b1 1-624
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1d83340d09c18a2db1eae537c3b1d5166f479cf7",
+  "prompts": {},
+  "sessions": {
+    "s_627b0e4d761732": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d5ba8ccf-134b-45d1-a66e-437685cb19ef",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    },
+    "s_b3a713f25bfdd6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dfb6146d-9ff2-4d96-bdf7-addcee38b52c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    },
+    "s_e018d66bf3ffae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bdaaeec-1a3f-473e-900e-a9af0422679f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hirowyh <310033246+hirowyh@users.noreply.github.com>"
+    }
+  }
+}
